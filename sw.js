@@ -1,9 +1,9 @@
-const VERSION='0b1a4c04e99e32'
+const VERSION='892089ec3e584d'
 const PREFIX='afteryou-screen-'+new URL(self.registration.scope).pathname+'-'
 const KEY=PREFIX+VERSION
 const href=p=>new URL(p,self.registration.scope).href
 const entry=href('index.html')
-const resources=['index.html','manifest.webmanifest','touch.png','icon192.png','icon512.png'].map(href)
+const resources=['index.html','wall.jpg','manifest.webmanifest','touch.png','icon192.png','icon512.png'].map(href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(KEY)
  await Promise.all(resources.map(async url=>{
