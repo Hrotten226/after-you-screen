@@ -232,8 +232,275 @@ body[data-screen=lock]{--paper:#2b466e}
 @media(orientation:landscape) and (min-aspect-ratio:6/5){.chat{--chatTop:max(calc(9 * var(--unit)),var(--top))}}
 @media(max-height:520px){.phone{position:relative}.phone:after{content:"";position:absolute;inset:-5px;border-radius:50%}}
 
-@supports(height:100dvh){#app{height:100dvh}}</style><body data-build="1c501cd1390ff1"><div id="app"></div><button hidden id="back" aria-label="长按返回选场"></button><script>
-const buildID="1c501cd1390ff1"
+.pad [role=button]{cursor:pointer;touch-action:manipulation;-webkit-touch-callout:none}
+.pad [role=button]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.pad .eraser:active,.pad .tabs>div:active,.pad .addnum:active{opacity:.48}
+.pad .notice[role=button]:active{filter:brightness(.95)}
+.pad .tabs>div{position:relative}
+.pad .tabs>div:after{content:"";position:absolute;inset:-4px 0}
+.pad.dl-detail{padding:0;background:#fff}
+.pad.dl-detail>.dialhead,.pad.dl-detail>.grid,.pad.dl-detail>.notice{display:none}
+.pad.dl-detail>.tabs{position:relative;inset:auto;width:min(100%,580px);flex:none;margin:0;padding:8px max(var(--right),8px) max(var(--safe),18px) max(var(--left),8px);background:#fbfbfc;border-top:.5px solid #d4d4d7;z-index:2}
+.pad.dl-detail>.tabs:before{position:absolute;inset:-.5px -100vw 0;content:'';z-index:-1;background:#fbfbfc;border-top:.5px solid #d4d4d7}
+.dl-panel{display:flex;flex-direction:column;width:100%;align-self:stretch;flex:1;min-height:0;background:#fff;color:#111218;--side:max(16px,calc((100% - 568px)/2));font-size:17px}
+.dl-panel.dl-pale{background:#f2f2f7}
+.dl-panel [hidden]{display:none!important}
+.dl-panel button{text-align:left;font-size:inherit;min-height:44px;color:var(--blue);padding:0 5px}
+.dl-panel button:active{scale:.99;opacity:.55}
+.dl-panel svg{width:22px;height:22px;flex:none}
+.dl-panel b{font-weight:560}
+.dl-nav{padding:max(39px,calc(var(--top) + 12px)) max(var(--right),10px) 5px max(var(--left),7px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#f8f8fa;border-bottom:.5px solid #ccced2;flex:none}
+.dl-nav .dl-back{justify-self:start;display:flex;align-items:center;padding-left:0}
+.dl-nav .dl-back svg{width:19px;stroke-width:2.65}
+.dl-nav .dl-right{justify-self:end;font-weight:550}
+.dl-content{padding:13px max(var(--right),var(--side)) 26px max(var(--left),var(--side));overflow:auto;flex:1;min-height:0;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.pad .dl-panel input,.pad .dl-panel button{touch-action:pan-y}
+.dl-empty{min-height:min(calc(38 * var(--unit)),288px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;font-size:18px;color:#85858c}
+.dl-empty svg{height:44px;width:44px;color:#c4c4c9}
+.dl-segment{display:flex;border-radius:9px;background:#eeeeef;width:min(280px,100%);padding:2px;margin:0 auto 14px}
+.dl-segment button{font-size:14px;flex:1;text-align:center;min-height:29px;color:#111}
+.dl-segment .dl-active{border-radius:7px;background:#fff;box-shadow:0 1px 4px #0002;font-weight:560}
+.dl-history,.dl-content>.dl-line{border-bottom:.5px solid #d5d5d8}
+.dl-history{display:flex;align-items:center;gap:6px}
+.dl-content .dl-line{flex:1;min-width:0;display:flex;align-items:center;gap:11px;color:inherit;padding:10px 0;width:100%}
+.dl-line span,.dl-profile strong,.dl-card button{overflow-wrap:anywhere}
+.dl-line small,.dl-card small{display:block;margin-top:3px;color:#818188;font-size:14px;font-weight:400}
+.dl-line time{font-size:14px;color:#818188;margin-left:auto}
+.dl-content .dl-info{display:grid;place-items:center;width:39px}
+.dl-content .dl-more{font-size:15px}
+.dl-face{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(#c3c6d1,#8f95a7);color:white;flex:none;font-size:19px}
+.dl-panel input{width:100%;padding:12px 14px;border:0;font:inherit;color:inherit;outline:0;background:#fff;margin:0;border-radius:0;-webkit-user-select:text;user-select:text}
+.dl-panel .dl-find{background:#f0f0f3;padding:9px 12px;border-radius:11px;margin:0 0 7px;appearance:none;-webkit-appearance:none}
+.dl-panel .dl-card{background:#fff;border-radius:14px;overflow:hidden;margin:12px 0}
+.dl-card>button{padding:10px 15px;width:100%}
+.dl-card>*+*{border-top:.5px solid #dadadf}
+.dl-card input+input{border-top:.5px solid #dadadf}
+.dl-content .dl-red,.dl-error{color:#ff3b30}
+.dl-error{font-size:14px;margin:0 12px}
+.dl-profile,.dl-photo{display:grid;justify-items:center;gap:12px;margin:12px 0 20px}
+.dl-profile .dl-face,.dl-profile svg,.dl-photo svg{width:74px;height:74px;font-size:34px}
+.dl-profile svg,.dl-photo svg{color:#a5abb8}
+.dl-profile strong{font-weight:490;font-size:23px;text-align:center}
+.dl-card .dl-ring{display:flex;align-items:center;justify-content:space-between;color:#111;font-size:14px}
+.dl-ring small{color:var(--blue);font-size:17px}
+.dl-ring svg{color:var(--blue);width:26px;height:26px}
+.dl-thread time{color:#888891;font-size:12px;display:block;text-align:center;margin:14px 0}
+.dl-thread>div{background:#e9e9eb;max-width:min(78%,355px);border-radius:18px;padding:10px 14px 8px;line-height:1.4;position:relative}
+.dl-thread>div:before{content:'';position:absolute;bottom:0;left:-5px;width:15px;height:16px;background:radial-gradient(ellipse at left top,transparent 50%,#e9e9eb 52%);border-bottom-right-radius:14px}
+.dl-thread button{padding:0;text-decoration:underline;min-height:35px;font-variant-numeric:tabular-nums}
+@media(max-height:510px){
+ .dl-nav{padding-top:max(26px,calc(var(--top) + 10px));padding-bottom:1px}
+ .dl-nav .dl-back{padding-left:18px}
+ .dl-content{padding-top:8px}
+ .dl-profile,.dl-photo{margin:0 0 6px}
+ .dl-photo svg,.dl-profile svg,.dl-profile .dl-face{width:42px;height:42px;font-size:20px}
+ .dl-profile strong{font-size:18px}
+ .pad.dl-detail>.tabs{padding-top:5px;padding-bottom:max(var(--safe),10px)}
+ .pad.dl-detail>.tabs>div{font-size:10px}
+}
+@media(orientation:landscape) and (min-aspect-ratio:6/5){
+ .dl-nav{padding-right:max(var(--right),14px);padding-left:max(var(--left),16px)}
+ .pad .num{max-width:100%}
+}
+
+.call .calltools>div[role=button],.call .incoming>div[role=button]{opacity:1;cursor:pointer;touch-action:manipulation;outline-offset:3px}
+.call .disc,.call .incoming>div[role=button]{transition:background .18s,color .18s,transform .2s var(--swift)}
+.call .calltools>div[aria-pressed=true] .disc{background:#fff;color:#283d50}
+.call .calltools>div[role=button]:active .disc,.call .incoming>div[role=button]:active{transform:scale(.905);filter:brightness(.85)}
+.call .ct-overlay{position:absolute;z-index:8;inset:0;display:flex;justify-content:center;align-items:end;background:#03060e63;padding:max(6px,var(--top)) max(10px,var(--right)) max(12px,var(--safe)) max(10px,var(--left));touch-action:none}
+.ct-sheet{width:min(100%,460px);max-height:100%;display:grid;gap:8px;color:#fff;font-weight:400;font-size:clamp(15px,min(4.6vw,calc(5 * var(--unit))),20px)}
+.ct-stack,.ct-cancel{border-radius:17px;background:#262932db;-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);box-shadow:inset 0 1px #ffffff19;overflow:hidden}
+.ct-stack>button,.ct-cancel,.ct-caption{min-height:min(calc(14 * var(--unit)),56px);width:100%;display:grid;align-items:center;justify-items:center;text-align:center;padding:4px 9px;color:#58aaff}
+.ct-stack>button{box-shadow:inset 0 .5px #ffffff50}
+.ct-stack>button:active,.ct-cancel:active{background:#ffffff30;scale:1}
+.ct-caption{color:#d1d1d6;font-size:clamp(13px,min(3.65vw,calc(4 * var(--unit))),16px);min-height:min(calc(11 * var(--unit)),46px)}
+.ct-cancel{font-weight:600;background:#282b34f7}
+.ct-empty{display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;padding:calc(6 * var(--unit)) 0;color:#d7dbe1;font-size:16px}
+.ct-empty svg{font-size:clamp(26px,calc(7 * var(--unit)),68px);opacity:.55}
+.call.ct-typing .calltools{display:none}
+.call.ct-typing .ct-keypanel{position:static;display:flex;justify-content:center;align-items:center;margin:auto 0 0}
+.ct-digits{--ct-key:min(18.5vw,calc(8.86 * var(--unit)),80px);display:grid;grid-template-columns:repeat(3,var(--ct-key));row-gap:calc(1.32 * var(--unit));column-gap:min(7vw,calc(4 * var(--unit)),33px);justify-content:center}
+.ct-digits button,.ct-newcall{display:flex;flex-direction:column;align-items:center;justify-content:center;width:var(--ct-key);height:var(--ct-key);font-size:calc(.47 * var(--ct-key));font-weight:400;line-height:1;border-radius:50%;background:#ffffff25;color:white;box-shadow:inset 0 .7px 1px #ffffff35}
+.ct-digits button:active{background:#ffffffb5;color:#23334c}
+.ct-digits small{font-weight:600;letter-spacing:.16em;font-size:calc(.125 * var(--ct-key));min-height:1.12em;margin:.18em 0 .32em .16em}
+.ct-digits .ct-star{padding-top:.27em;font-size:calc(.55 * var(--ct-key))}
+.ct-number{display:block;width:min(91%,470px);white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums;text-align:center}
+.ct-hide{position:absolute;z-index:3;left:calc(50% + min(24vw,112px));transform:translateX(-50%);height:var(--key);bottom:max(calc(8.7 * var(--unit)),calc(var(--safe) + 10px));min-width:58px;color:white;font-size:clamp(15px,4.18vw,19px)}
+.ct-new .ct-stack{padding-bottom:calc(1.7 * var(--unit))}
+.ct-new .ct-digits,.ct-newrow{--ct-key:min(17vw,calc(8.5 * var(--unit)),73px)}
+.ct-new output{font-size:clamp(17px,min(7.5vw,calc(4.2 * var(--unit))),29px);margin:0 auto calc(1.8 * var(--unit));line-height:1.3;min-height:1.3em}
+.ct-newrow{display:flex;align-items:center;justify-content:center;margin-top:calc(1.32 * var(--unit));position:relative}
+.ct-newcall{background:#34c759}
+.ct-newcall svg{width:1em;height:1em;stroke:none;fill:currentColor}
+.ct-newrow button:disabled{opacity:.4}
+.ct-delete{position:absolute;left:calc(50% + var(--ct-key) + min(7vw,calc(4 * var(--unit)),33px));transform:translateX(-50%);display:grid;place-items:center;width:var(--ct-key);height:var(--ct-key);font-size:calc(.44 * var(--ct-key))}
+@media(max-height:744px){.ct-hide{bottom:max(calc(6.5 * var(--unit)),calc(var(--safe) + 7px))}}
+@media(orientation:landscape) and (min-aspect-ratio:6/5){
+ .call.ct-typing .callhead{position:absolute;left:calc(var(--left) + 2%);width:calc(44% - var(--left));top:23%;margin:0}
+ .call.ct-typing .callhead h2{font-size:min(4.5vw,calc(7 * var(--unit)),34px)}
+ .call.ct-typing .actions.single{position:absolute;left:calc(var(--left) + 2%);width:calc(44% - var(--left));bottom:max(var(--safe),calc(17 * var(--unit)));margin:0}
+ .call.ct-typing .ct-keypanel{position:absolute;left:46%;right:var(--right);top:10%;bottom:max(var(--safe),9%)}
+ .ct-keypanel .ct-digits{--ct-key:min(12vw,calc(15 * var(--unit)),85px);row-gap:calc(2.1 * var(--unit))}
+ .ct-hide{left:calc(-11vw + var(--left) / 2);bottom:calc(max(var(--safe),calc(17 * var(--unit))) - max(var(--safe),calc(9 * var(--unit))));font-size:min(calc(4.7 * var(--unit)),18px)}
+ .ct-new .ct-digits,.ct-newrow{--ct-key:min(10vw,calc(10 * var(--unit)),72px)}
+ .ct-new .ct-caption{min-height:calc(7.5 * var(--unit));padding:0}
+ .ct-new output{font-size:min(calc(5.3 * var(--unit)),22px);margin:0 auto calc(1 * var(--unit))}
+ .ct-new .ct-stack{padding-bottom:calc(.9 * var(--unit))}
+ .ct-new .ct-cancel{min-height:calc(10 * var(--unit))}
+}
+
+/* Jack — scenes with an editable prop keyboard */
+.cmScene{--ckey:min(calc(5.2 * var(--unit)),11.2vw,49px);--cgap:min(calc(1.24 * var(--unit)),12px);--csize:clamp(15px,4.2vw,18px);touch-action:pan-y}
+.cmScene .compose,.cmScene footer,.cmScene .kb{flex-shrink:0}
+.cmScene [hidden]{display:none!important}
+.cmScene button{display:grid;place-items:center;line-height:1;font-weight:400}
+.cmScene .compose h3 span{cursor:pointer;top:0;bottom:0;display:flex;align-items:center}
+.cmScene .recipient{display:flex;align-items:center;gap:3px;cursor:text;font-size:var(--csize)}
+.cmScene .recipient>span{flex-shrink:0}
+.cmScene .cmTo{max-width:calc(100% - 7em);overflow:hidden;white-space:nowrap;color:#161617;line-height:1.55}
+.cmScene .recipient .cmPick{margin-left:auto;min-width:30px;min-height:32px}
+.cmScene .cmTo.cmToken{border-radius:7px;padding:0 6px;color:#007aff;background:#e4edff;text-overflow:ellipsis}
+.cmScene .cmThread{flex:1;min-height:0;width:100%;padding:0 max(17px,calc(12px + var(--right))) 0 max(14px,var(--left));display:flex;flex-direction:column;align-items:flex-end;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+.cmThread small{color:#85858d;font-size:12px;align-self:center;margin:auto 0 7px;padding-top:6px;flex:none}
+.cmThread .cmSent{position:relative;flex:none;font-size:var(--csize);line-height:1.32;max-width:77%;word-break:break-word;white-space:pre-wrap;overflow-wrap:anywhere;transform-origin:right bottom;padding:8px 14px;background:linear-gradient(#2395ff,#087dff);color:white;border-radius:19px;margin:0 0 7px}
+.cmSent:after{content:'';position:absolute;right:-5px;bottom:0;width:13px;height:13px;border-radius:0 0 0 100%;background:radial-gradient(ellipse 8px 13px at right top,transparent 90%,#087dff 96%)}
+.cmScene footer{padding:7px max(12px,var(--right)) max(7px,calc(1 * var(--unit))) max(12px,var(--left));gap:10px;align-items:flex-end}
+.cmScene footer .plus{margin-bottom:1px}
+.cmScene footer .bubble{height:auto;min-height:38px;padding:3px 4px 3px 12px;min-width:0;cursor:text;align-items:flex-end;gap:5px;touch-action:manipulation}
+.cmScene .cmText{position:relative;flex:1;min-width:0;max-height:min(calc(12 * var(--unit)),105px);overflow-y:auto;line-height:1.27;min-height:1.27em;padding:4px 0;color:#121213;font-size:var(--csize);overflow-wrap:anywhere;white-space:pre-wrap;align-self:center;scrollbar-width:none}
+.cmScene .caret{width:1.6px;height:1.21em;vertical-align:-.22em;margin-left:.7px}
+.cmScene u{text-underline-offset:3px;text-decoration-color:#1679ff}
+.cmScene .cmHint:before{content:'信息';color:#b3b3bb;position:absolute;top:4px;left:1px}
+.cmScene .cmTrailing button{width:30px;height:30px;border-radius:50%}
+.cmScene .cmTrailing .cmTiny{color:#888a8f}
+.cmScene .cmSend{background:#007aff}
+.cmScene .cmSend svg{color:#fff;stroke-width:2.7}
+.cmScene .cmSend.cmDim{background:#c5c5ca}
+.cmScene .kb{padding-left:max(.85%,var(--left),calc((100% - 790px)/2));padding-right:max(.85%,var(--right),calc((100% - 790px)/2));padding-top:min(calc(1 * var(--unit)),10px)}
+.cmScene .kb .cmRow{gap:1.43%;align-items:center;margin-bottom:var(--cgap);touch-action:manipulation}
+.cmScene .kb .cmRow button{position:relative;flex:none;background:#fff;border-radius:clamp(4px,1.4vw,8px);width:8.7%;height:var(--ckey);box-shadow:0 1px .35px #90959f;font-weight:400;letter-spacing:-.025em;transition:none}
+.cmScene .kb .cmRow button:active{background-color:#c0c5d0;scale:1;filter:none}
+.cmScene .kb .cmRow button:before{content:'';position:absolute;inset:calc(var(--cgap) / -2) -7%}
+.cmScene .kb .cmRow .cmFace{background:transparent;box-shadow:none}
+.cmScene .kb .cmRow .cmMod{background-color:#abb3bf;font-size:.71em;width:11%}
+.cmScene .kb .cmMod svg{font-size:1.32em}
+.cmScene .kb .cmRow .cmCap{background:#fff}
+.cmScene .kb .cmWide{margin-right:2%}
+.cmScene .kb .cmWide~:last-child{margin-left:2%}
+.cmScene .kb .cmBar{margin-bottom:0}
+.cmScene .kb .cmBar .cmSpace{width:47.3%;font-size:.7em;letter-spacing:.015em}
+.cmScene .kb .cmBar .cmMod:last-child{width:25.6%}
+.cmScene .kb .aux{padding:0 4%;height:max(calc(6.4 * var(--unit)),calc(var(--safe) + 31px));align-items:flex-start;justify-content:space-between;margin:0}
+.cmScene .kb .aux button{height:min(calc(5.6 * var(--unit)),50px);width:44px;font-size:min(calc(3.25 * var(--unit)),28px)}
+.cmScene .kb .cmWords{justify-content:flex-start;overflow-x:auto;touch-action:pan-x;min-width:0;align-items:center;margin:0 0 calc(.85 * var(--unit));scrollbar-width:none;padding-left:6px;gap:0}
+.cmWords button{padding:1px 12px;min-height:min(calc(4 * var(--unit)),36px);white-space:nowrap;flex:none;font-size:clamp(15px,4.9vw,22px)}
+.cmWords button:first-child{color:#007aff}
+.cmWords button+button{border-left:.5px solid #1112}
+.cmSheet{position:absolute;inset:0;background:#0003;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:12px 12px max(12px,var(--safe));z-index:7;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.cmSheet .cmCard{width:min(100%,490px);max-height:80%;border-radius:26px;background:#fbfbfdf7;overflow:auto;touch-action:pan-y;box-shadow:0 6px 25px #14141f18;padding:4px 16px;animation:cmRise .27s cubic-bezier(.23,.85,.25,1)}
+@keyframes cmRise{from{opacity:.4;transform:translateY(70px)}to{opacity:1;transform:none}}
+.cmScene .cmCard>div,.cmScene .cmCard>button{width:100%;display:flex;align-items:center;min-height:53px;gap:13px;font-size:17px;padding:0 7px}
+.cmCard>*+*{border-top:.5px solid #0002}
+.cmCard>div button,.cmCard>button[data-cm=close]{margin-left:auto;color:#007aff;height:45px;justify-content:center}
+.cmCard i{height:34px;width:34px;display:grid;place-items:center;font-style:normal;border-radius:50%;background:linear-gradient(150deg,#b2bdc8,#7f8da0);color:#fff;font-weight:510}
+.cmCard i svg{font-size:22px}
+@media(max-height:580px){
+ .cmScene{--ckey:calc(6.6 * var(--unit));--cgap:calc(1.26 * var(--unit));--csize:15px}
+ .cmScene .compose h3{padding:8px 0;font-size:16px}
+ .cmScene .recipient{height:37px}
+ .cmScene .kb{font-size:min(calc(4.5 * var(--unit)),20px)}
+ .cmScene .kb .aux{height:max(var(--safe),calc(8 * var(--unit)))}
+ .cmScene .kb .aux button{height:min(calc(7.5 * var(--unit)),38px);font-size:calc(4.5 * var(--unit))}
+ .cmScene .cmText{max-height:calc(9 * var(--unit))}
+}
+@media(orientation:landscape) and (max-height:545px){
+ .cmScene{--ckey:calc(7.95 * var(--unit));--cgap:calc(1.25 * var(--unit));--csize:clamp(12px,calc(3.65 * var(--unit)),16px)}
+ .cmScene .compose h3{padding:calc(1 * var(--unit)) 0;font-size:min(calc(4.6 * var(--unit)),17px)}
+ .cmScene .recipient{height:calc(9 * var(--unit))}
+ .cmScene footer{padding-top:calc(.8 * var(--unit));padding-bottom:calc(.8 * var(--unit))}
+ .cmScene .cmText{padding:0;max-height:calc(6 * var(--unit))}
+ .cmScene .cmHint:before{top:0}
+ .cmScene footer .bubble{min-height:0;padding:1px 3px 1px 12px}
+ .cmScene .cmTrailing button{width:calc(7.8 * var(--unit));height:calc(7.8 * var(--unit))}
+ .cmScene footer .plus{height:calc(8 * var(--unit));width:calc(8 * var(--unit))}
+ .cmScene .kb .cmWords{margin:0 0 calc(.5 * var(--unit))}
+ .cmWords button{font-size:min(calc(4.5 * var(--unit)),18px);min-height:calc(6 * var(--unit))}
+ .cmScene .cmSent{padding:3px 9px}
+}
+
+#menu .panel{margin:13px 0 0;font-size:13px}
+#menu .panel p{margin:2px 0;line-height:1.45}
+#menu .panel .state{gap:5px}
+#menu .panel .state:before{width:7px;height:7px}
+#menu .panel .state button{font-size:13px}
+#menu .modes{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;margin-top:10px}
+#menu .switches{display:flex;flex:1;gap:2px;background:#e3e3e8;border-radius:12px;padding:3px}
+#menu .switches button{font-size:13px;min-height:32px;flex:1;color:#53545c;border-radius:9px}
+#menu .switches [aria-pressed=true]{background:white;color:#16171b;font-weight:590;box-shadow:0 1px 4px #17213319}
+#menu .redo{color:#0671cd;background:#fff;border-radius:12px;padding:0 12px;font-size:14px;height:38px}
+#menu h2{margin:13px 5px 6px}
+#menu .rows button{min-height:clamp(39px,calc(5.55 * var(--unit)),53px)}
+#menu .notes{font-size:13px;margin-top:13px}
+#menu .notes b{display:block}
+#menu .guide{font-size:14px;color:#1e2329;padding:11px 12px;background:white;border-radius:12px}
+#menu .state #launchState{color:#0b5ba8;margin-left:5px}
+#back{position:fixed;display:flex;align-items:flex-end;justify-content:center;height:calc(var(--top) + 41px);width:48px;color:#fff;padding:0 0 5px}
+#back[hidden]{display:none}
+#back svg{visibility:hidden}
+.preview #back svg{visibility:visible;display:block;stroke-width:2.65;width:30px;height:30px;padding:5px;background:#18223050;color:white;border-radius:50%;box-shadow:inset 0 0 0 .6px #fff5}
+.preview[data-screen=pad] #back svg,.preview[data-screen=chat] #back svg{background:#e7e9ef;color:#007aff}
+.preview #back:active svg{opacity:.55}
+.preview .pad.withNote{padding-top:max(44px,calc(var(--top) + 44px))}
+.preview .pad.withNote .notice{margin:0}
+@media(orientation:landscape) and (min-aspect-ratio:6/5){.preview .pad.withNote{padding-top:0}}
+.fromTab #back{height:42px}
+.fromTab .chat{--chatTop:0px}
+.fromTab .chat .compose h3{padding:12px 0}
+.fromTab .kb .aux{height:max(45px,calc(6.5 * var(--unit)))}
+.fromTab .lock .timeblock{margin-top:calc(5 * var(--unit))}
+.fromTab .pad.withNote{padding-top:7px}
+.fromTab.preview .pad.withNote{padding-top:42px}
+.fromTab .callhead{margin-top:max(47px,calc(10 * var(--unit)))}
+.fromTab #menu{padding-top:16px}
+.fromHome .chat{--chatTop:var(--top)}
+.fromHome .chat .compose h3{padding:11px 0}
+.fromHome #menu{padding-top:calc(var(--top) + 8px)}
+@media(orientation:landscape){.fromTab .chat .compose h3,.fromHome .chat .compose h3{padding:6px 0}}
+@media(max-width:360px){#menu .switches button{font-size:11.5px}#menu .redo{font-size:12px;padding:0 8px}#menu .panel,#menu .panel .state button{font-size:12px}}
+.lquick [role=button]{cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.lquick [role=button]:active{transform:scale(1.12)}
+.lquick .lit{color:#1a1d26;background:#fffe}
+.finder{position:absolute;inset:0;background:black;isolation:isolate;overflow:hidden;z-index:8}
+.finder .scenePhoto{position:absolute;inset:11% 0 19%;background:var(--wallpaper) 50% 66% / cover;transition:transform .28s ease;z-index:-1}
+.finder button{position:absolute;bottom:max(7%,var(--safe));padding:9px 13px;background:#16161680;border-radius:20px;color:white;font-size:16px}
+.finder .shutter{width:72px;height:72px;border:3px solid white;left:50%;margin-left:-36px;background:white;box-shadow:0 0 0 3px black inset;border-radius:50%;bottom:max(5%,var(--safe))}
+.finder .exitCam{left:8%}
+.finder .magnify{left:50%;bottom:22%;width:44px;height:44px;margin-left:-22px;border-radius:50%;font-size:15px;padding:0;color:#ffda50}
+.finder .thumb{right:8%;height:48px;width:48px;background:var(--wallpaper) center/cover;border-radius:8px}
+.finder.reviewing .scenePhoto{inset:0}
+.finder.reviewing .shutter,.finder.reviewing .thumb,.finder.reviewing .magnify{display:none}
+@media(orientation:landscape){.finder .shutter{left:auto;right:8%;bottom:43%}.finder .scenePhoto{inset:0 23% 0 14%}}
+.cmScene .kb{overflow:hidden}
+.cmScene .kb .cmRow button:first-child:before{left:0}
+.cmScene .kb .cmRow button:last-child:before{right:0}
+.fromTab:not(.reducedTab) .chat{--chatTop:var(--top)}
+.fromTab:not(.reducedTab) #back{height:calc(var(--top) + 41px)}
+.fromTab:not(.reducedTab) .pad.withNote{padding-top:calc(var(--top) + 7px)}
+.fromTab.preview:not(.reducedTab) .pad.withNote{padding-top:calc(var(--top) + 44px)}
+.fromTab:not(.reducedTab) .lock .timeblock{margin-top:max(calc(8 * var(--unit)),calc(var(--top) + 11px))}
+.fromTab:not(.reducedTab) #menu{padding-top:calc(var(--top) + 10px)}
+.fromTab.reducedTab .kb .aux{height:max(42px,calc(5.5 * var(--unit)))}
+.fromTab.reducedTab .callhead{margin-top:max(48px,calc(10 * var(--unit)))}
+.fromTab.reducedTab .chat{--chatTop:0px}
+@media(orientation:landscape) and (min-aspect-ratio:6/5){
+ .fromTab .kb .aux,.fromHome .kb .aux{height:max(calc(7 * var(--unit)),var(--safe))}
+}
+#app:has(main.dl-detail)+#back,#app:has(main .ct-overlay)+#back,#app:has(main .cmSheet:not([hidden]))+#back{visibility:hidden}
+#menu .state{font-variant-numeric:tabular-nums}
+@media(max-width:364px){#menu .panel button{padding:0 8px}#menu .panel .state{font-size:11.5px}}
+
+@supports(height:100dvh){#app{height:100dvh}}</style><body data-build="ee494f14285772"><div id="app"></div><button hidden id="back" aria-label="返回上一步，长按回选场"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8"/></svg></button><script>
+const buildID="ee494f14285772"
 const app=document.getElementById('app'), number='010 0000 2716'
 let mode=0,route=0,wait,timer,hold,drag=null,starter=null
 const fill='fill="currentColor" stroke="none"'
@@ -263,7 +530,7 @@ function menu(){
  const btn=(n,text,sub)=>'<button class="'+(n>6?'alt':'')+'" onclick="start('+n+')"><em>0'+n+'</em>'+text+'<i>'+sub+'</i></button>'
  const sky='<section><h2><i class="avatar"></i>Sky <span>灰绿壳</span></h2><div class="rows">'+btn(1,'面试通知和号码','第一场')+btn(2,'锁屏 · 上滑解锁','第二场')+btn(3,'号码保留，未拨出','第二场')+btn(7,'对方忙线','第二场 · 2 秒')+btn(8,'无人接听','第二场 · 6 秒')+'</div></section>'
  const jack='<section><h2><i class="avatar brown"></i>Jack <span>棕壳</span></h2><div class="rows">'+btn(4,'新信息','第三场')+btn(5,'来电，暂不接听','第三场')+btn(6,'接听计时','第三场')+'</div></section>'
- return '<header><div class="emblem">'+phone+'</div><div><h1>在你之后</h1><small>手机道具 · 无声模拟</small></div></header>'+panel()+ (role==='jack'?jack+sky:sky+jack)+'<div class="notes"><b>长按左上角一秒回菜单。</b>07、08 上滑后点绿键。Jack 点输入栏触发来电，门锁响后再接听。</div>'
+ return '<header><div class="emblem">'+phone+'</div><div><h1>在你之后</h1><small>手机道具 · 无声模拟</small></div></header>'+panel()+transport()+ (role==='jack'?jack+sky:sky+jack)+'<div class="notes"><b>双击空白回选场，向右滑退一步。</b>07、08 上滑后拨号。04 点空白信息框来电，先点收件人可打字。长按左上角也能回选场。</div>'
 }
 function pad(i,r){
  const notice='<div class="notice"><div class="nicon">'+message+'</div><div><small>现在</small><b>面试通知</b><p>制片人面试，最后一个名额。电话登记，先到先得。</p></div></div>'
@@ -282,7 +549,7 @@ const phoneButton=(style,glyph,name,js)=>'<div><button class="phone '+style+'" a
 function call(i,r){
  const incoming=i===5, connected=i===6, failed=i===10
  let caption=incoming?'来电':connected?'00:00':failed?result[r]:'正在呼叫…'
- let ui='<div class="glass"></div><div class="callhead"><h2>'+(incoming||connected?'未知号码':number)+'</h2><div class="info'+(failed?' final':'')+'" id="seconds">'+caption+'</div></div>'
+ let ui='<div class="glass"></div><div class="callhead"><h2>'+(incoming||connected?'未知号码':dialValue())+'</h2><div class="info'+(failed?' final':'')+'" id="seconds">'+caption+'</div></div>'
  if(incoming){
  ui+='<div style="flex:1"></div><div class="incoming"><div>'+clock+'提醒我</div><div>'+message+'信息</div></div><div class="actions">'+phoneButton('end',phone,'拒绝','show(0)')+phoneButton('answer',phone,'接听','show(6)')+'</div>'
  }else if(failed){
@@ -293,6 +560,569 @@ function call(i,r){
  return ui
 }
 
+// All entries are local to this running page. No native contacts or phone APIs.
+const dialSession={raw:'',people:[],recent:[],close:null,clearPress:null}
+function dialDigits(v){return String(v||'').replace(/[^+*#0-9]/g,'').replace(/(?!^)\+/g,'').slice(0,21)}
+function dialFormat(v){
+ const raw=dialDigits(v)
+ if(/[*#]/.test(raw))return raw
+ const cc=raw.startsWith('+86')?'+86':raw.startsWith('+')?'+':'',digits=raw.slice(cc.length)
+ const start=digits.startsWith('0')&&!/^0(?:10|2\d)/.test(digits)?4:3
+ return [cc==='+86'?cc:'',(cc==='+'?cc:'')+digits.slice(0,start),...(digits.slice(start).match(/.{1,4}/g)||[])].filter(Boolean).join(' ')
+}
+function dialValue(){return dialFormat(dialSession.raw)}
+function resetDial(){dialSession.clearPress?.();dialSession.raw=dialDigits(number);dialSession.close=null}
+function rememberCall(num){
+ const raw=dialDigits(num);if(!raw)return
+ dialSession.recent.unshift(raw)
+ dialSession.recent.length=Math.min(48,dialSession.recent.length)
+}
+function closeDialDetail(){return !!dialSession.close?.()}
+resetDial()
+function bindDial(main,i,r){
+ const ds=dialSession
+ ds.clearPress?.();ds.close=null
+ if(i!==1&&i!==3)return
+ const q=s=>main.querySelector(s)
+ const label=q('.num'),add=q('.addnum'),del=q('.eraser'),go=q('.go'),bar=q('.tabs'),note=q('.notice')
+ const tabList=[...bar.children]
+ let layer=null,tab=3,holdTimer,activePointer=null,blocked=false
+ const contact=raw=>ds.people.find(p=>p.raw===raw)
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+ function setNumber(v){
+  ds.raw=dialDigits(v)
+  const num=dialValue()
+  label.textContent=num
+  label.style.removeProperty('font-size')
+  if(num.length>13)label.style.fontSize='min('+(100/(num.length*.58)*.89)+'vw,calc('+(100/(num.length*.58)*.48)+' * var(--unit)),39px)'
+  add.textContent=contact(ds.raw)?'查看联系人':'添加号码'
+  add.setAttribute('aria-label',add.textContent)
+  for(const node of [del,add]){node.style.visibility=num?'visible':'hidden';node.tabIndex=num?0:-1}
+ }
+ function pressable(el,name,action,long){
+  el.setAttribute('role','button');el.setAttribute('aria-label',name);el.tabIndex=0
+  el.addEventListener('keydown',e=>{
+   if(e.key===' '||e.key==='Enter'){e.stopPropagation();e.preventDefault();action()}
+  })
+  el.addEventListener('click',e=>{if(blocked){blocked=false;return}action()})
+  el.addEventListener('pointerdown',e=>{
+   if(!e.isPrimary)return
+   blocked=false
+   if(!long)return
+   clearTimeout(holdTimer);activePointer=e.pointerId
+   try{el.setPointerCapture(e.pointerId)}catch{}
+   holdTimer=setTimeout(()=>{
+    if(main.isConnected&&!layer&&activePointer===e.pointerId){blocked=true;long()}
+   },530)
+  })
+  if(long)for(const ev of ['pointercancel','pointerup','lostpointercapture'])el.addEventListener(ev,e=>{
+   if(e.pointerId===activePointer){clearTimeout(holdTimer);activePointer=null}
+  })
+ }
+ ds.clearPress=()=>{clearTimeout(holdTimer);activePointer=null}
+ for(const [j,el] of [...main.querySelectorAll('.grid .k')].entries()){
+  const key='123456789*0#'[j]
+  pressable(el,key,()=>setNumber(ds.raw+key),key==='0'?()=>setNumber(ds.raw?ds.raw+'0':'+'):null)
+ }
+ pressable(del,'删除',()=>setNumber(ds.raw.slice(0,-1)),()=>setNumber(''))
+ pressable(add,'添加号码',()=>contact(ds.raw)?card(ds.raw):editPerson(ds.raw))
+ go.setAttribute('aria-label','呼叫')
+ if(!r)go.onclick=()=>show(9,route||7)
+ go.addEventListener('click',e=>{
+  if(!/\d/.test(ds.raw)){
+   e.preventDefault();e.stopImmediatePropagation()
+   if(!ds.raw)setNumber(ds.recent[0]||number)
+  }
+ },true)
+ function select(n){
+  tab=n
+  tabList.forEach((el,k)=>{el.classList.toggle('selected',k===n);el.setAttribute('aria-pressed',String(k===n))})
+ }
+ function dismiss(){
+  if(!layer||!main.isConnected)return false
+  layer.remove();layer=null
+  main.classList.remove('dl-detail');select(3);setNumber(ds.raw);return true
+ }
+ ds.close=dismiss
+ function phonePage(n){
+  if(n===3){dismiss();return}
+  select(n)
+  if(n===1)recent()
+  else if(n===2)people()
+  else if(n===0)favourites()
+  else shell('语音留言',empty(tabs[4][1],'没有语音留言'))
+ }
+ function callRaw(raw){setNumber(raw);dismiss();go.click()}
+ function loadRaw(raw){setNumber(raw);dismiss()}
+ const control=(id,txt,cls='')=>'<button type="button" class="'+cls+'" data-dl="'+id+'">'+txt+'</button>'
+ const empty=(glyph,txt)=>'<div class="dl-empty">'+glyph+'<span>'+txt+'</span></div>'
+ const avatar=name=>'<span class="dl-face">'+esc(Array.from(name.trim())[0]||'#')+'</span>'
+ const chevron=path('M15.5 3l-9 9 9 9')
+ function shell(title,html,actions={},options={}){
+  if(!layer){
+   main.classList.add('dl-detail')
+   layer=document.createElement('div');layer.className='dl-panel'
+   main.insertBefore(layer,bar)
+  }
+  layer.classList.toggle('dl-pale',!!options.pale)
+  layer.innerHTML='<div class="dl-nav">'+control('back',options.cancel?'取消':chevron+'返回','dl-back')+'<b>'+title+'</b>'+
+    (options.right?control('right',options.right,'dl-right'):'<span></span>')+'</div><div class="dl-content">'+html+'</div>'
+  layer.onclick=e=>{
+   const b=e.target.closest('[data-dl]')
+   if(!b||!layer?.contains(b))return
+   if(b.dataset.dl==='back')(options.back||dismiss)()
+   else if(b.dataset.dl==='right')options.act?.()
+   else actions[b.dataset.dl]?.()
+  }
+  const body=layer.querySelector('.dl-content')
+  body.animate?.([{opacity:0,transform:'translate3d(9px,0,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],{duration:200,easing:'cubic-bezier(.17,.8,.22,1)'})
+  layer.onkeydown=e=>{if(e.key!=='Escape')e.stopPropagation()}
+ }
+ function recent(missed=false,editing=false){
+  const actions={all:()=>recent(false),miss:()=>recent(true)},info=icon('<circle cx="12" cy="12" r="10"/><path d="M12 10v7M12 7v.2"/>')
+  let html='<div class="dl-segment">'+control('all','全部',missed?'':'dl-active')+control('miss','未接来电',missed?'dl-active':'')+'</div>'
+  if(!ds.recent.length||missed)html+=empty(clock,missed?'没有未接来电':'没有最近通话')
+  else{
+   const rows=[]
+   ds.recent.forEach((raw,j)=>{
+    const last=rows[rows.length-1]
+    if(last&&last.raw===raw)last.count++
+    else rows.push({raw,j,count:1})
+   })
+   html+=rows.map(({raw,j,count})=>{
+    actions['r'+j]=()=>callRaw(raw)
+    actions['i'+j]=()=>card(raw,()=>recent())
+    actions['d'+j]=()=>{ds.recent.splice(j,count);recent(false,ds.recent.length>0)}
+    return '<div class="dl-history">'+(editing?control('d'+j,'删除','dl-red'):'')+
+     control('r'+j,'<span><b>'+esc(contact(raw)?.name||dialFormat(raw))+(count>1?' ('+count+')':'')+'</b><small>已拨电话</small></span><time>14:36</time>','dl-line')+
+     control('i'+j,info,'dl-info')+'</div>'
+   }).join('')
+  }
+  shell('最近通话',html,actions,{right:ds.recent.length&&!missed?(editing?'完成':'编辑'):'',act:()=>recent(false,!editing)})
+  layer.querySelectorAll('.dl-info').forEach(b=>b.setAttribute('aria-label','通话信息'))
+ }
+ function people(picking=false){
+  const actions={}
+  const opts={right:'＋',act:()=>editPerson('',()=>people(picking),picking),back:picking?favourites:dismiss}
+  let html='<input class="dl-find" aria-label="搜索联系人" placeholder="搜索" autocomplete="off" type="search">'
+  const list=ds.people.filter(p=>!picking||!p.fav).sort((a,b)=>a.name.localeCompare(b.name,'zh-CN'))
+  html+=list.map((p,j)=>{
+   actions['p'+j]=()=>{if(picking){p.fav=true;favourites()}else card(p.raw,()=>people())}
+   return control('p'+j,avatar(p.name)+'<span><b>'+esc(p.name)+'</b><small>'+esc(dialFormat(p.raw))+'</small></span>','dl-person dl-line')
+  }).join('')
+  html+=empty(contacts,list.length?'无搜索结果':picking?'没有可添加的联系人':'无联系人')
+  shell(picking?'选取联系人':'通讯录',html,actions,opts)
+  const field=layer.querySelector('.dl-find')
+  field.oninput=()=>{
+   const term=field.value.toLowerCase().replace(/\s/g,'')
+   let found=false
+   layer.querySelectorAll('.dl-person').forEach(el=>{
+    el.hidden=!el.textContent.toLowerCase().replace(/\s/g,'').includes(term);found=found||!el.hidden
+   })
+   layer.querySelector('.dl-empty').hidden=found
+  }
+  field.oninput()
+ }
+ function favourites(){
+  const actions={},list=ds.people.filter(p=>p.fav)
+  let html=list.length?list.map((p,j)=>{
+   actions['f'+j]=()=>callRaw(p.raw)
+   actions['m'+j]=()=>card(p.raw,favourites)
+   return '<div class="dl-history">'+control('f'+j,avatar(p.name)+'<span><b>'+esc(p.name)+'</b><small>电话</small></span>','dl-line')+control('m'+j,'详情','dl-more')+'</div>'
+  }).join(''):empty(tabs[0][1],'无个人收藏')
+  shell('个人收藏',html,actions,{right:'＋',act:()=>people(true)})
+ }
+ function editPerson(raw,back=dismiss,fav=false){
+  const p=contact(raw)
+  const field=(kind,attr,title,val)=>'<input '+attr+' class="dl-'+kind+'" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="'+title+'" placeholder="'+title+'" value="'+esc(val)+'">'
+  const html='<div class="dl-photo">'+contacts+'</div><div class="dl-card">'+field('name','type="text" maxlength="24"','姓名',p?.name||'')+field('tel','type="text" inputmode="tel" maxlength="28"','电话',dialFormat(raw))+'</div><p class="dl-error" aria-live="polite"></p>'
+  function save(){
+   const name=layer.querySelector('.dl-name').value.trim(),num=dialDigits(layer.querySelector('.dl-tel').value)
+   const err=layer.querySelector('.dl-error')
+   if(!/\d/.test(num)){err.textContent='请输入电话号码';return}
+   if(contact(num)&&contact(num)!==p){err.textContent='该号码已添加至通讯录';return}
+   const entry=p||{fav}
+   if(!p)ds.people.push(entry)
+   entry.raw=num;entry.name=name||dialFormat(num)
+   if(raw&&ds.raw===raw)setNumber(num)
+   if(fav)favourites()
+   else if(tab===3)dismiss()
+   else phonePage(tab)
+  }
+  shell(p?'编辑联系人':'新建联系人',html,{}, {cancel:true,pale:true,back,right:'完成',act:save})
+  layer.querySelectorAll('input').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();save()}}))
+ }
+ function card(raw,back=dismiss){
+  const p=contact(raw)
+  const html='<div class="dl-profile">'+(p?avatar(p.name):contacts)+'<strong>'+esc(p?.name||dialFormat(raw))+'</strong></div><div class="dl-card">'+control('ring','<span>电话<small>'+esc(dialFormat(raw))+'</small></span>'+phone,'dl-ring')+control('pad','在拨号键盘中打开')+control('fav',!p?'新建联系人':p.fav?'从个人收藏移除':'添加到个人收藏')+(p?control('delete','删除联系人','dl-red'):'')+'</div>'
+  const reopen=()=>card(raw,back)
+  const actions={ring:()=>callRaw(raw),pad:()=>loadRaw(raw),fav:()=>{if(!p)return editPerson(raw,reopen);p.fav=!p.fav;reopen()},delete:()=>{
+   shell('删除联系人','<div class="dl-card">'+control('confirm','删除 '+esc(p.name),'dl-red')+'</div>',{confirm:()=>{ds.people.splice(ds.people.indexOf(p),1);back()}},{pale:true,cancel:true,back:reopen})
+  }}
+  shell('详细信息',html,actions,{back,pale:true,right:p?'编辑':'',act:()=>editPerson(raw,reopen)})
+ }
+ function readNote(){
+  const text=note.querySelector('p').textContent
+  shell('面试通知','<div class="dl-thread"><time>今天 14:36</time><div>'+esc(text)+'<br>'+control('use',esc(number))+'</div></div>',{use:()=>loadRaw(number)})
+ }
+ tabList.forEach((el,n)=>pressable(el,tabs[n][0],()=>phonePage(n)))
+ if(note)pressable(note,'面试通知',readNote)
+ select(3);setNumber(ds.raw)
+}
+
+// Local-only screen props. All per-call state belongs to the current main.
+function closeCallDetail(){
+ const m=document.querySelector('main.call')
+ return !!(m&&m.dismissCallLayer&&m.dismissCallLayer())
+}
+function bindTools(main,i,r){
+ if(![5,6,9].includes(i)||!main.classList.contains('call'))return
+ const controls=main.querySelector('.calltools'), incoming=main.querySelector('.incoming')
+ let layer=null,digits='',restore=null
+ const make=(tag,cls,txt)=>{
+  const e=document.createElement(tag);e.className=cls
+  if(txt!==undefined)e.textContent=txt
+  return e
+ }
+ const button=(el,txt,fn,cls='')=>{
+  const b=make('button',cls,txt)
+  b.type='button'
+  b.onclick=()=>{if(main.isConnected&&b.isConnected)fn(b)}
+  el.append(b)
+  return b
+ }
+ const pop=(node,d=18)=>node.animate?.([{transform:'translateY('+d+'px) scale(.985)',opacity:.1},{transform:'translateY(0) scale(1)',opacity:1}],{duration:285,easing:'cubic-bezier(.22,.88,.22,1)'})
+ function dismiss(){
+  if(!layer)return false
+  layer.remove();layer=null
+  main.classList.remove('ct-typing')
+  if(restore){restore();restore=null}
+  return true
+ }
+ main.dismissCallLayer=dismiss
+ function openSheet(label,options=[],extra=''){
+  dismiss()
+  const overlay=layer=make('div','ct-overlay')
+  const sheet=make('div','ct-sheet '+extra)
+  overlay.setAttribute('role','dialog')
+  overlay.setAttribute('aria-label',label)
+  overlay.setAttribute('aria-modal','true')
+  overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss()})
+  const stack=make('div','ct-stack')
+  stack.append(make('div','ct-caption',label))
+  options.forEach(([s,fn])=>button(stack,s,fn))
+  sheet.append(stack)
+  button(sheet,'取消',dismiss,'ct-cancel')
+  overlay.append(sheet);main.append(overlay)
+  pop(sheet,45)
+  return stack
+ }
+ function keypad(addSecond){
+  dismiss()
+  let entry=addSecond?'':digits
+  let holder, display
+  if(addSecond){
+   holder=openSheet('添加通话',[],'ct-new')
+   display=make('output','ct-number')
+   holder.append(display)
+  }else{
+   const title=main.querySelector('.callhead h2')
+   const previous=title.textContent
+   display=title
+   holder=layer=make('div','ct-keypanel')
+   main.classList.add('ct-typing')
+   controls.after(holder)
+   restore=()=>{title.textContent=previous;title.classList.remove('ct-number');pop(controls,7)}
+   title.classList.add('ct-number')
+
+  }
+  const board=make('div','ct-digits')
+  holder.append(board)
+  if(!addSecond)pop(board,9)
+  let remove,go
+  function render(){
+   display.textContent=entry||(addSecond?'输入号码':(i===6?'未知号码':dialValue()))
+   display.scrollLeft=display.scrollWidth
+   if(addSecond){remove.disabled=go.disabled=!entry}
+  }
+  const sub=['','ABC','DEF','GHI','JKL','MNO','PQRS','TUV','WXYZ','','+','']
+  Array.from('123456789*0#').forEach((s,k)=>{
+   let b=button(board,s,()=>{
+    entry=(entry+s).slice(-32)
+    if(!addSecond)digits=entry
+    render()
+   })
+   b.setAttribute('aria-label',s)
+   if(k!==9&&k!==11)b.append(make('small','',sub[k]))
+   if(k===9)b.classList.add('ct-star')
+  })
+  if(addSecond){
+   const row=make('div','ct-newrow');holder.append(row)
+   go=button(row,'',()=>openSheet('无法添加通话',[['好',dismiss]]),'ct-newcall')
+   go.innerHTML=phone;go.setAttribute('aria-label','呼叫')
+   remove=button(row,'',()=>{entry=entry.slice(0,-1);render()},'ct-delete')
+   remove.innerHTML=erase;remove.setAttribute('aria-label','删除')
+  }else button(holder,'隐藏',dismiss,'ct-hide')
+  render()
+ }
+ function on(node,act,pressed=false){
+  node.setAttribute('role','button');node.setAttribute('aria-label',node.textContent.trim());node.tabIndex=0
+  if(pressed)node.setAttribute('aria-pressed','false')
+  node.addEventListener('click',()=>{if(main.isConnected&&!layer)act(node)})
+  node.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();node.click()}})
+ }
+ if(incoming){
+  let finish=()=>show(4)
+  const actions=[
+   ()=>openSheet('提醒我回电',[['一小时后',finish],['离开这里时',finish]]),
+   ()=>openSheet('用信息回复',[['对不起，我现在不方便接电话。',finish],['我在路上。',finish],['我稍后给你回电话。',finish]])
+  ]
+  Array.from(incoming.children).forEach((el,k)=>on(el,actions[k]))
+ }
+ if(controls){
+  const toggle=el=>el.setAttribute('aria-pressed',String(el.getAttribute('aria-pressed')!=='true'))
+  const actions=[
+   toggle,()=>keypad(false),toggle,()=>keypad(true),
+   ()=>openSheet('视频通话不可用',[['好',dismiss]]),
+   ()=>{const list=openSheet('通讯录');if(dialSession.people.length){
+    for(const p of dialSession.people)button(list,p.name||dialFormat(p.raw),()=>openSheet(dialFormat(p.raw),[['完成',dismiss]]))
+    return
+   }
+   const empty=make('div','ct-empty','没有联系人')
+    const glyph=make('span','');glyph.innerHTML=contacts;empty.prepend(glyph);list.append(empty)}
+  ]
+  Array.from(controls.children).forEach((el,k)=>on(el,actions[k],k===0||k===2))
+ }
+}
+
+// Jack's prop composer. All draft state lives on this scene's DOM node.
+function closeComposeDetail(){
+ const scene=document.querySelector('#app>main.cmScene')
+ return !!(scene&&scene.cmPop&&scene.cmPop())
+}
+function bindCompose(main,i,r){
+ if(i!==4)return
+ main.classList.add('cmScene')
+ const one=q=>main.querySelector(q)
+ const recipient=one('.recipient'),footer=one('footer'),kb=one('.kb')
+ footer.removeAttribute('onclick');kb.removeAttribute('onclick');kb.removeAttribute('aria-hidden')
+ const cancel=one('h3 span')
+ cancel.setAttribute('role','button');cancel.dataset.cm='cancel'
+ const plus=path('M3 12h18M12 3v18'),sendIcon=path('M12 20V4m-7 7 7-7 7 7')
+ const lettersIcon=path('M2 19 8 5l6 14m-9-5h6m11 5v-8q-6-2-6 4t6 1')
+ const contactsList=typeof dialSession==='undefined'?[]:dialSession.people.map(p=>p.name||p.raw).filter(Boolean)
+ const escapeHTML=v=>{const d=document.createElement('span');d.textContent=v;return d.innerHTML}
+ const emoji=['😀','😂','😅','🤣','😊','😉','😍','🥹','🙃','😎','😬','😳','😮','😮‍💨','😢','😭','🥺','😔','😤','🫡','👍','👎','👏','🙏','🤝','👋','💪','👌','🤞','❤️','💛','💔','🔥','✨','🎉','☕','💼','📞','✉️','🕒']
+ const phrases={
+  nihao:'你好|拟好',nihaoma:'你好吗',zaima:'在吗',mianshi:'面试',mian:'面|免|棉',zhipian:'制片',zhipianren:'制片人',wo:'我|握|窝',
+  women:'我们',woshi:'我是',wodao:'我到',wodaole:'我到了',wozai:'我在',woyao:'我要',woxiang:'我想',woyijing:'我已经',
+  womende:'我们的',wozhidao:'我知道',wozhidaole:'我知道了',ni:'你|呢|尼|拟',nimen:'你们',nali:'哪里|那里',nizaina:'你在哪',nina:'你那',
+  ninhao:'您好',nin:'您',hao:'好|号|浩',haode:'好的',haoma:'好吗|号码',haoba:'好吧',zai:'在|再|载',zaijian:'再见',
+  zaina:'在哪',zainali:'在哪里|在那里',na:'哪|那|拿',ne:'呢',nane:'那呢',ma:'吗|妈|嘛|马',mama:'妈妈',ba:'吧|把|八|爸',
+  baba:'爸爸',a:'啊|阿',zhe:'这|哲|着|者',zhege:'这个',zheli:'这里',zheyang:'这样',ge:'个|哥|各',ta:'他|她|它',
+  tamen:'他们|她们',shi:'是|时|事|试|师|市|十|实|式|室|石|识|视',de:'的|得|地',le:'了|乐',en:'嗯',o:'哦|噢',e:'额|呃|饿',deng:'等|灯|登',
+  dengyi:'等一',dengyixia:'等一下',dengwo:'等我',yixia:'一下',dianhua:'电话',dian:'电|点|店',hua:'话|花|画|华',da:'打|大|达|答',
+  dianhuahaoma:'电话号码',lianxi:'联系',lian:'联|练|连|脸',xi:'西|系|息|喜|戏|希',xin:'新|信|心|辛',xinxi:'信息',duanxin:'短信',mang:'忙|盲',
+  mangma:'忙吗',jintian:'今天',mingtian:'明天',jin:'今|进|近|金',ming:'明|名|命',tian:'天|田|填',shenme:'什么',shen:'什深身申沈',
+  me:'么',shihou:'时候',shijian:'时间|事件',xianzai:'现在',xian:'先|现|线|闲',you:'有|又|右|由|友',youkong:'有空',kong:'空|控',
+  bu:'不|部|步|补',bushi:'不是',buyong:'不用',mei:'没|每|美|妹',meiyou:'没有',meishi:'没事',xiexie:'谢谢',xie:'谢|写|些|鞋|协',
+  duibuqi:'对不起',dui:'对|队',qi:'起|气|七|期|其|齐',zhidao:'知道',dao:'到|道|倒|导',daole:'到了',shou:'收|手|首|受',shoudao:'收到',
+  wan:'完晚玩万',wanshang:'晚上',shang:'上|商|伤',shangwu:'上午',xiawu:'下午',xia:'下|夏|吓',wu:'五|午|无|务|吴|物',zuo:'做左坐昨作',
+  zuotian:'昨天',laoshi:'老师',lao:'老|劳',lai:'来|赖',qu:'去|取|区|曲',qingle:'请了',qing:'请|清|情|青|轻',qingwen:'请问',
+  wen:'问|文|温|闻',keyi:'可以',ke:'可|课|客|克',yi:'一|已|以|意|衣|易|议|依',yijing:'已经',jing:'经|静|景|京|精|镜',zuihou:'最后',zui:'最|嘴',
+  hou:'后|候|厚',zhihou:'之后',zhi:'知|制|之|至|直|只|指|志|值',zhao:'找|照|招|赵',ren:'人|任|认|仁',jian:'见|间|件|建|简|键',ping:'平|屏|评|苹',an:'安|按|案',
+  pin:'拼|品|聘',yin:'音|因|银|印',xiao:'小|笑|校|晓|消|肖',lin:'林|临|琳',zhou:'周|州|洲',chen:'陈|晨|沉',zhang:'张|长|章',wang:'王|往|网|望',
+  li:'里|力|李|理|立|离|利',yang:'样|杨|阳|养',yangtai:'阳台',tai:'台|太|态',fang:'方|放|房|芳',tong:'同通童',lu:'路|陆|录|露',zenme:'怎么',
+  duoshao:'多少',qian:'前|钱|千|签',kaishi:'开始',jie:'接|姐|解|街|节|结',kai:'开|凯',kaihui:'开会',hui:'会|回|灰|汇',huijia:'回家',
+  jiao:'叫|交|教|角',jia:'家|加|嘉|假',dai:'带|待|代',zhen:'真|镇|针',er:'二|儿|而',san:'三|散',si:'四|思|司|死',liu:'六|刘|流|留',
+  jiu:'九|就|久|酒',ling:'零|领|灵|铃',ri:'日',yue:'月|约|越',gan:'干|敢|感|赶',fa:'发|法',gei:'给',huifu:'回复',
+  fuxi:'复习',bang:'帮棒',xiang:'想|向|像|相|香|响',name:'那么',kun:'困昆',xue:'学|雪',xuesheng:'学生',xuexiao:'学校',
+  ceshi:'测试',ce:'测|侧|册',cheng:'成|程|城|诚',gong:'工|公|功|共',gongzuo:'工作',huo:'或|活|火',chulai:'出来',chu:'出|初|处|除',
+  zou:'走|邹',bai:'白|百|拜',bian:'边|变|便|遍|编',qingkuang:'情况',duan:'短|段|端|断',bao:'报|包|保|抱|宝',baoming:'报名',baoqian:'抱歉',
+  nian:'年|念',di:'第|地|底|弟|低',jianli:'简历|建立',dan:'单|但|蛋|丹',minge:'名额',ruhe:'如何',he:'和|何|喝|合',haishi:'还是',
+  hai:'还|海|嗨',ti:'提|题|体|替',wojiu:'我就',denghui:'等会',yao:'要|药|姚',bei:'被|北|备|背|杯',huitou:'回头',jieshu:'结束',
+  tongzhi:'通知',suo:'所|锁|索',gongsi:'公司',yihou:'以后',daojia:'到家',jidian:'几点',ji:'几|机|记|及|急|计|集|季',liao:'聊|了|料',
+  bukeqi:'不客气',zaoshang:'早上',jiejie:'姐姐',buxing:'不行',xing:'行|星|姓|形|兴',bing:'并|病|冰|兵',yihui:'一会',qule:'去了',
+  dengyihui:'等一会',yidian:'一点',jiezhe:'接着',huida:'回答',huihua:'回话',huishuo:'会说',shuo:'说',guo:'过|国|果|郭',
+  shouji:'手机',yige:'一个',zainizhihou:'在你之后'
+ }
+ const names=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM']
+ const dictionary=k=>Object.hasOwnProperty.call(phrases,k)?phrases[k].split('|'):[]
+ const whole=seq=>{
+  const hit=dictionary(seq)
+  if(hit.length)return hit
+  const memo=new Map()
+  function first(s){
+   if(!s)return ''
+   if(memo.has(s))return memo.get(s)
+   for(let l=Math.min(12,s.length);l>0;l--){const a=dictionary(s.slice(0,l));if(a.length){const b=first(s.slice(l));if(b!==null){memo.set(s,a[0]+b);return memo.get(s)}}}
+   memo.set(s,null);return null
+  }
+  const guessed=first(seq)
+  return guessed?[guessed]:[]
+ }
+ const key=(code,label,caption='',cls='')=>'<button type="button" class="'+cls+'" data-cm="'+code+'"'+(caption?' aria-label="'+caption+'"':'')+'>'+label+'</button>'
+ const caret='<i class="caret"></i>'
+ const thread=document.createElement('div')
+ thread.className='cmThread'
+ footer.before(thread)
+ recipient.innerHTML='<span>收件人：</span><div class="cmTo" role="textbox" aria-label="收件人"></div>'+key('people',chatPlus,'选择联系人','cmPick')
+ const to=one('.cmTo')
+ footer.innerHTML=key('plus',plus,'添加','plus')+'<div class="bubble"><div class="cmText" role="textbox" aria-label="信息"></div><div class="cmTrailing"></div></div>'
+ const bubble=one('.bubble'),text=one('.cmText'),trailing=one('.cmTrailing')
+ const fields={to:'',body:''},limits={to:42,body:660},language={to:'en',body:'zh'}
+ let focus='to',editing=false,upper=true,page='abc',overlay='',pending='',holdTimer=0,pressed=0,lockedTo=false
+ let options=[],activeId=null
+ const list=document.createElement('div')
+ list.className='cmSheet';list.hidden=true;main.append(list)
+ function insert(s){
+  if(!s)return
+  const chars=Array.from(fields[focus]+s)
+  fields[focus]=chars.slice(0,limits[focus]).join('')
+ }
+ function finish(){
+  if(pending){insert(whole(pending)[0]||pending);pending=''}
+ }
+ function eraseOne(){
+  if(pending){pending=pending.slice(0,-1);return}
+  const s=fields[focus]
+  if(!s&&focus==='body'&&!lockedTo){select('to');return}
+  if(Intl.Segmenter){
+   const last=Array.from(new Intl.Segmenter('zh',{granularity:'grapheme'}).segment(s)).pop()
+   if(last)fields[focus]=s.slice(0,last.index)
+  }else fields[focus]=Array.from(s).slice(0,-1).join('')
+ }
+ function select(which){
+  editing=true
+  if(which==='to'&&lockedTo)return
+  finish();focus=which;page='abc';upper=which==='to'&&!fields.to
+ }
+ function put(el,name){
+  const on=focus===name
+  el.textContent=fields[name]
+  if(on&&pending){const span=document.createElement('u');span.textContent=pending;el.append(span)}
+  if(on)el.insertAdjacentHTML('beforeend',caret)
+  el.classList.toggle('cmHint',name==='body'&&!fields.body&&!(on&&pending))
+  if(name==='to')el.classList.toggle('cmToken',!on&&!!fields.to)
+  el.scrollLeft=el.scrollWidth;el.scrollTop=el.scrollHeight
+ }
+ function render(){
+  put(to,'to');put(text,'body')
+  const canSend=fields.body.trim()||focus==='body'&&pending
+  trailing.innerHTML=canSend?key('send',sendIcon,'发送','cmSend'+(!fields.to.trim()?' cmDim':'')):key('ring',mic,'麦克风','cmTiny')
+  options=pending?[...new Set([...whole(pending),...Object.keys(phrases).filter(x=>x.startsWith(pending)&&x!==pending).sort((a,b)=>a.length-b.length).slice(0,6).map(x=>dictionary(x)[0]).filter(Boolean),pending])]:[]
+  const zh=language[focus]==='zh'
+  let keys=''
+  if(options.length)keys+='<div class="cmWords">'+options.map((v,n)=>key('pick'+n,v)).join('')+'</div>'
+  const line=s=>Array.from(s,x=>key('type',x==='&'?'&amp;':x==='<'?'&lt;':x==='>'?'&gt;':x)).join('')
+  const row=s=>'<div class="cmRow">'+s+'</div>'
+  const backKey=key('erase',erase,'删除','cmMod')
+  if(page==='emoji'){
+   for(let n=0;n<30;n+=10)keys+=row(emoji.slice(n,n+10).map(x=>key('face',x,'','cmFace')).join(''))
+  }else if(page==='abc'){
+   const chars=names.map(n=>upper?n:n.toLowerCase())
+   keys+=row(line(chars[0]))+row(line(chars[1]))+row(key('shift',upper?shift:path('M1 13L12 2l11 11h-6v9H7v-9Z'),'切换大小写','cmMod cmWide'+(upper?' cmCap':''))+line(chars[2])+backKey)
+  }else{
+   const more=page==='more'
+   keys+=row(line(more?'[]{}#%^*+=':'1234567890'))
+   keys+=row(line(more?'_\\|~<>€£¥•':zh?'－／：；（）¥＆＠“':'-/:;()$&@"'))
+   keys+=row(key('more',more?'123':'#+=','','cmMod cmWide')+line(zh?'。，？！、…～':".,?!'@~")+backKey)
+  }
+  keys+='<div class="cmRow cmBar">'+key('digits',page==='abc'?'123':'ABC','','cmMod')+key('emoji',page==='emoji'?lettersIcon:smile,'表情','cmMod')+key('space',zh?'空格':'space','空格','cmSpace')+(page==='emoji'?backKey:key('return','换行','换行','cmMod cmReturn'))+'</div>'
+  keys+='<div class="aux">'+key('lang',globe,'切换中英文')+key('ring',mic,'听写')+'</div>'
+  kb.innerHTML=keys
+  kb.classList.toggle('cmTyping',!!pending)
+  list.hidden=!overlay
+  if(!overlay)list.replaceChildren()
+  if(overlay==='contacts')list.innerHTML='<div class="cmCard"><div><b>通讯录</b>'+key('close','取消')+'</div>'+contactsList.map((x,n)=>key('name'+n,'<i>'+escapeHTML(Array.from(x)[0])+'</i>'+escapeHTML(x))).join('')+key('manual','<i>'+dots+'</i>手动输入号码')+'</div>'
+  if(overlay==='attach')list.innerHTML='<div class="cmCard">'+key('sticker','<i>'+smile+'</i>表情符号')+(lockedTo?'':key('people','<i>'+contacts+'</i>联系人'))+key('snip','<i>'+message+'</i>常用短语')+key('close','取消')+'</div>'
+  if(overlay==='quick')list.innerHTML='<div class="cmCard"><div><b>常用短语</b>'+key('close','取消')+'</div>'+['你好','好的','稍等一下','我到了','谢谢'].map(x=>key('quick',x)).join('')+'</div>'
+  thread.scrollTop=thread.scrollHeight
+ }
+ function pickup(){
+  clearTimeout(holdTimer)
+  if(main.isConnected)show(5)
+ }
+ function send(){
+  finish()
+  const value=fields.body.trim()
+  if(!fields.to.trim()){select('to');return}
+  if(!value)return
+  if(!lockedTo){
+   const stamp=document.createElement('small');stamp.textContent='今天 14:36';thread.append(stamp)
+   lockedTo=true;one('h3').firstChild.nodeValue='信息';one('.cmPick').hidden=true
+  }
+  const msg=document.createElement('div');msg.className='cmSent';msg.textContent=value
+  thread.append(msg)
+  if(thread.children.length>25)thread.children[1].remove()
+  fields.body='';select('body')
+  if(msg.animate)msg.animate([{transform:'translateY(32px) scale(.8)',opacity:.15},{transform:'none',opacity:1}],{duration:305,easing:'cubic-bezier(.2,.82,.2,1.05)'})
+ }
+ function act(code,letter=''){
+  editing=true
+  if(code==='cancel'){goMenu();return}
+  if(code==='ring'){pickup();return}
+  if(code==='close'){overlay=''}
+  else if(code==='people'){if(lockedTo){overlay=''}else overlay='contacts'}
+  else if(code==='manual'){overlay='';select('to');page='numbers'}
+  else if(code==='plus')overlay='attach'
+  else if(code==='snip')overlay='quick'
+  else if(code==='sticker'){overlay='';select('body');page='emoji'}
+  else if(code==='quick'){overlay='';select('body');insert(letter)}
+  else if(code==='send')send()
+  else if(code.startsWith('name')){pending='';fields.to=contactsList[+code.slice(4)];overlay='';select('body')}
+  else if(code.startsWith('pick')){insert(options[+code.slice(4)]);pending=''}
+  else if(code==='shift'){upper=!upper}
+  else if(code==='lang'){finish();language[focus]=language[focus]==='en'?'zh':'en';page='abc';upper=false}
+  else if(code==='digits'){finish();page=page==='abc'?'numbers':'abc'}
+  else if(code==='more')page=page==='more'?'numbers':'more'
+  else if(code==='emoji'){finish();page=page==='emoji'?'abc':'emoji'}
+  else if(code==='erase')eraseOne()
+  else if(code==='space'){if(pending)finish();else insert(' ')}
+  else if(code==='return'){if(focus==='to')select('body');else{finish();insert('\n')}}
+  else if(code==='type'||code==='face'){
+   if(language[focus]==='zh'&&/^[a-z]$/.test(letter)){
+    if(pending.length>=24)finish()
+    pending+=letter
+   }else{finish();insert(letter)}
+   upper=false
+  }
+  render()
+ }
+ main.cmPop=()=>{
+  if(overlay)overlay=''
+  else if(page!=='abc')page='abc'
+  else if(pending)pending=''
+  else return false
+  render();return true
+ }
+ main.addEventListener('click',e=>{
+  if(!main.isConnected)return
+  const el=e.target.closest('[data-cm]')
+  if(el){act(el.dataset.cm,el.textContent);return}
+  if(e.target===list){main.cmPop();return}
+  if(recipient.contains(e.target)){select('to');render();return}
+  if(footer.contains(e.target)){if(!editing)pickup();else{select('body');render()}}
+ })
+ bubble.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.target.closest('button'))return
+  activeId=e.pointerId;pressed=e.clientX
+  clearTimeout(holdTimer)
+  holdTimer=setTimeout(()=>{if(activeId===e.pointerId)pickup()},625)
+ })
+ function resetHold(){activeId=null;clearTimeout(holdTimer)}
+ bubble.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-pressed)>12)resetHold()})
+ for(const type of ['pointerup','pointercancel','pointerleave','lostpointercapture'])bubble.addEventListener(type,resetHold)
+ main.cmKeyboard=e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing||overlay)return
+  const code={Backspace:'erase',Delete:'erase',Enter:'return',' ':'space'}[e.key]
+  if(!code&&Array.from(e.key).length!==1)return
+  e.preventDefault();e.stopImmediatePropagation();act(code||'type',e.key)
+ }
+ render()
+}
+window.addEventListener('keydown',e=>{const scene=document.querySelector('#app>main.cmScene');if(scene&&scene.cmKeyboard)scene.cmKeyboard(e)},true)
+
 const ios=document.body.classList.contains('nativeChrome')
 const touchDevice='ontouchstart' in window||navigator.maxTouchPoints>0
 const shell=()=>!!navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches
@@ -302,26 +1132,35 @@ const request=launcher.requestFullscreen||launcher.webkitRequestFullscreen
 const localOnly=!(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')
 let offlineState=localOnly?'本机版 · 保留此页，请勿刷新':'正在准备离线版'
 let readyOffline=false,manual=false,installer=null,awakeLock=null
-function panel(){return '<div class="panel"><div class="state"><span id="netState"></span><button id="edgeButton" hidden onclick="openControls()"></button></div><p hidden id="launchHelp"></p></div>'}
+function panel(){return '<div class="panel"><div class="state"><span id="netState"></span><span id="launchState"></span><button id="edgeButton" hidden onclick="openControls()"></button></div><p hidden id="launchHelp"></p></div>'}
 function updatePanel(){
  const status=document.querySelector('#netState')
  if(!status)return
+ modeUI()
+ const launched=shell()||inFull()
  status.textContent=offlineState
  status.parentNode.dataset.ready=readyOffline?'yes':'no'
  const help=document.querySelector('#launchHelp'),btn=document.querySelector('#edgeButton')
+ document.querySelector('#launchState').textContent=launched?'独立显示':ios?'浏览器预览':''
  let steps=''
- if(!shell()&&!inFull()){
-  if(ios){steps='拍摄前用 Safari 打开。共享 → 添加到主屏幕 → 作为网页 App 打开。回到主屏幕点图标启动。'}
-  else if(installer){btn.hidden=false;btn.textContent='添加到主屏幕'}
+ btn.hidden=true
+ if(!launched){
+  if(ios){
+   btn.hidden=false;btn.textContent=tip?'收起':'去掉网址栏'
+   steps=tip?'① 用 Safari 打开，点网址左边的页面菜单，选「共享」。② 选「添加到主屏幕」，开启「作为网页 App 打开」并添加。③ 回到手机桌面，点「在你之后」图标，看到「独立显示」再拍。':'从主屏幕图标打开可隐藏 Safari 网址栏。'
+  }else if(installer){btn.hidden=false;btn.textContent='安装'}
   else if(request){btn.hidden=false;btn.textContent='全屏'}
   else if(touchDevice)steps='请用系统浏览器打开，在菜单中添加到主屏幕。'
   if(manual)steps='请用系统浏览器打开，在菜单中选择安装应用或添加到主屏幕。'
- }else btn.hidden=true
- if(shell()&&!localOnly&&!readyOffline)steps='请先联网打开一次，等到显示可离线再开始。'
- if(ios&&localOnly&&!shell())steps='去掉地址栏：用 Safari 打开，轻点共享 → 添加到主屏幕，从主屏幕启动。每次重新启动都要保持 Mac 分享。'
+ }
+ if(launched&&!localOnly&&!readyOffline)steps='先联网打开，显示可离线后再开始。'
+ if(ios&&localOnly&&!launched)steps='临时预览。需要独立启动，请扫常用码。'
+ if(ios&&localOnly)btn.hidden=true
+ help.classList.toggle('guide',tip)
  help.textContent=steps;help.hidden=!steps
 }
 async function openControls(){
+ if(ios){tip=!tip;updatePanel();return}
  if(installer){const prompt=installer;installer=null;try{await prompt.prompt()}catch{}updatePanel()}
  else enterScreen(true)
 }
@@ -337,6 +1176,7 @@ function resizeApp(){
  const vv=window.visualViewport
  const h=vv&&vv.scale===1?vv.height:window.innerHeight
  if(!h)return
+ document.body.classList.toggle('reducedTab',ios&&!shell()&&screen.height-h>74&&innerHeight>innerWidth)
  const root=document.documentElement
  root.style.setProperty('--screen',Math.ceil(h)+'px')
  root.style.setProperty('--unit',h/100+'px')
@@ -391,6 +1231,127 @@ resizeApp()
 screenChanged()
 prepareCache()
 
+let take=0,lastTake=0,quick=null,tip=false,flash=false,edgeTouch=null,lastBlank=null
+let preview=!shell()
+try{lastTake=Number(sessionStorage.getItem('afterYouTake'))||0}catch{}
+const menuURL=new URL(location.href)
+menuURL.hash=['sky','jack'].includes(role)?role:''
+const homeAction=()=>document.getElementById('back')
+function transport(){
+ const redo=(lastTake>0&&lastTake<=8)?'<button class="redo" onclick="start('+lastTake+')">重拍 0'+lastTake+'</button>':''
+ return '<div class="modes"><div class="switches"><button data-screen-mode="1" onclick="usePreview(true)">预览 · 有返回键</button><button data-screen-mode="0" onclick="usePreview(false)">拍摄 · 隐藏按键</button></div>'+redo+'</div>'
+}
+function modeUI(){
+ document.body.classList.toggle('preview',preview)
+ document.body.classList.toggle('fromTab',ios&&!shell()&&!inFull())
+ document.body.classList.toggle('fromHome',ios&&shell())
+ document.querySelectorAll('[data-screen-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String(+preview===Number(btn.dataset.screenMode))))
+}
+function usePreview(on){preview=on;modeUI();updatePanel()}
+function enterTake(n,write=true){
+ if(!Number.isInteger(n)||n<1||n>8)return
+ take=n;lastTake=n;resetDial();flash=false;lastBlank=null
+ try{
+  sessionStorage.setItem('afterYouTake',String(n))
+  if(write)history.pushState({screenTake:n},'',menuURL.href.split('#')[0]+'#0'+n)
+ }catch{}
+ show(n)
+}
+function goMenu(){show(0)}
+function backOne(){
+ if(!mode)return
+ if(document.querySelector('main .finder')){document.querySelector('main .finder').remove();return}
+ if(closeDialDetail()||closeCallDetail()||closeComposeDetail())return
+ if(mode===10||mode===9){show(take===1?1:3,take===7||take===8?take:0);return}
+ if(mode===3&&[2,7,8].includes(take)){show(take);return}
+ if(mode===6&&(take===4||take===5)){show(5);return}
+ if(mode===5&&take===4){show(4);return}
+ goMenu()
+}
+function bindNavigation(main,i,r){
+ if(!i){
+  try{if(history.state?.screenTake||/^#0?[1-8]$/.test(location.hash))history.replaceState({screenMenu:true},'',menuURL.href)}catch{}
+  take=0;resetDial()
+ }
+ modeUI()
+ if(i===9)rememberCall(dialValue())
+ bindDial(main,i,r);bindTools(main,i,r);bindCompose(main,i,r)
+ if(i===2)bindLock(main)
+ if(i===9||i===10){
+  const el=main.querySelector('.callhead h2')
+  if(el&&el.textContent.length>14)el.style.fontSize='min('+Math.min(7.6,148/el.textContent.length)+'vw,4.7dvh,34px)'
+ }
+}
+function bindLock(main){
+ const [torch,lens]=main.querySelectorAll('.lquick span')
+ const control=(el,name,handler)=>{
+  el.setAttribute('role','button');el.setAttribute('aria-label',name)
+  el.tabIndex=0;el.onclick=handler;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')handler()}
+ }
+ torch.classList.toggle('lit',flash)
+ control(torch,'手电筒',()=>{flash=!flash;torch.classList.toggle('lit',flash);torch.setAttribute('aria-pressed',String(flash))})
+ control(lens,'相机',()=>{
+  if(main.querySelector('.finder'))return
+  const cam=document.createElement('div');cam.className='finder'
+  cam.innerHTML='<div class="scenePhoto"></div><button class="exitCam">取消</button><button class="shutter" aria-label="拍照"></button><button class="thumb" aria-label="查看照片" hidden></button><button class="magnify">1×</button>'
+  main.append(cam);let enlarged=false
+  const scene=cam.querySelector('.scenePhoto'),thumb=cam.querySelector('.thumb'),zoom=cam.querySelector('.magnify')
+  cam.querySelector('.exitCam').onclick=()=>cam.remove()
+  zoom.onclick=()=>{enlarged=!enlarged;zoom.textContent=enlarged?'2×':'1×';scene.style.transform=enlarged?'scale(1.65)':'scale(1)'}
+  cam.querySelector('.shutter').onclick=()=>{tween(scene,[{opacity:0},{opacity:1}],230);thumb.hidden=false}
+  thumb.onclick=()=>cam.classList.toggle('reviewing')
+  scene.onclick=()=>cam.classList.remove('reviewing')
+ })
+}
+function backEvents(){
+ const back=homeAction()
+ let longDone=false,handledAt=-1000
+ back.onpointerdown=e=>{longDone=false;e.preventDefault();back.setPointerCapture(e.pointerId);clearTimeout(hold);hold=setTimeout(()=>{longDone=true;goMenu()},720)}
+ back.onpointerup=e=>{clearTimeout(hold);handledAt=performance.now();if(!longDone&&preview&&mode)backOne()}
+ back.onpointercancel=back.onlostpointercapture=()=>clearTimeout(hold)
+ back.onclick=e=>{if(e.detail===0&&!longDone&&mode&&performance.now()-handledAt>500)backOne()}
+ document.addEventListener('pointerdown',e=>{
+  if(!mode||!e.isPrimary||e.target.closest('#back')){edgeTouch=null;return}
+  edgeTouch={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,blocked:!!e.target.closest('button,[role=button],a,input,textarea,.k,.tabs,.disc,.actions,.kb,.bubble,footer,.lquick,.incoming,.finder,.notice,.eraser,.addnum')}
+ },true)
+ document.addEventListener('pointercancel',()=>{edgeTouch=null},true)
+ document.addEventListener('pointerup',e=>{
+  const f=edgeTouch;edgeTouch=null
+  if(!f||!mode||e.pointerId!==f.id)return
+  const x=e.clientX-f.x,y=Math.abs(e.clientY-f.y),now=performance.now()
+  if(x>Math.min(88,innerWidth*.21)&&x>y*1.55&&f.x<innerWidth*.32&&!f.blocked){
+    e.preventDefault();drag=null;backOne();return
+  }
+  if(f.blocked||Math.abs(x)>12||y>12||now-f.t>340){lastBlank=null;return}
+  if(lastBlank&&now-lastBlank.t<380&&Math.abs(lastBlank.x-f.x)<34&&Math.abs(lastBlank.y-f.y)<34){
+    lastBlank=null;drag=null;e.preventDefault();goMenu()
+  }else lastBlank={x:f.x,y:f.y,t:now}
+ },true)
+}
+function setupRoutes(){
+ backEvents()
+ const at=()=>/^#0?[1-8]$/.test(location.hash)?Number(location.hash.slice(1)):0
+ const initial=at()
+ try{history.replaceState({screenMenu:true},'',menuURL.href)}catch{}
+ show(0)
+ if(initial)enterTake(initial)
+ addEventListener('popstate',e=>{
+  const n=at()
+  if(n)enterTake(n,false)
+  else goMenu()
+ })
+ addEventListener('hashchange',()=>{const n=at();if(n&&n!==take)enterTake(n,false);if(!n&&take)goMenu()})
+ addEventListener('keydown',e=>{
+  if(e.target.matches('textarea,input,[contenteditable]'))return
+  if(mode===4&&e.key!=='Escape'){app.querySelector('main')?.cmKeyboard?.(e);if(e.defaultPrevented)return}
+  if(e.key==='Escape')goMenu()
+  if(e.key==='Backspace'||e.key==='ArrowLeft'){e.preventDefault();backOne()}
+  if(/^[1-8]$/.test(e.key)&&!mode)start(Number(e.key))
+  if(e.key==='ArrowUp'&&mode===2)show(3,route)
+ })
+ addEventListener('contextmenu',e=>e.preventDefault())
+}
+
 const back=document.querySelector('#back')
 const smooth='cubic-bezier(.19,.86,.22,1)',settle='cubic-bezier(.2,.85,.26,1.07)'
 const t=(y=0,s=1,x=0)=>'translate3d('+x+'px,'+y+'px,0) scale('+s+')'
@@ -429,6 +1390,7 @@ function show(i,r=0){
  if(i===1)main.classList.add('withNote');main.innerHTML=i===0?menu():(i===2?lockUI:i===1||i===3?pad(i,r):i===4?chatUI:call(i,r))+topUI(i)
  mode=i;route=r;drag=null
  app.replaceChildren(main)
+ bindNavigation(main,i,r)
  if(!i)updatePanel();awakeForTake()
  back.hidden=!i
  document.body.dataset.screen=main.classList[0]||"menu"
@@ -499,7 +1461,7 @@ function show(i,r=0){
   main.querySelectorAll('.calltools>div').forEach((el,k)=>slide(el,18,96+Math.floor(k/3)*36+Math.abs(k%3-1)*17,446,.79))
  }
 }
-function start(i){ enterScreen(); show(i) }
+function start(i){ enterScreen(); enterTake(i) }
 function revealPad(el,p){
  for(const node of el.querySelectorAll('.grid,.dialhead,.tabs')){
   node.style.transform=t(12*(1-p),.936+.064*p)
@@ -507,7 +1469,7 @@ function revealPad(el,p){
  }
 }
 app.addEventListener('pointerdown',e=>{
- if(mode!==2||drag||!e.isPrimary)return
+ if(mode!==2||drag||!e.isPrimary||e.target.closest('.lquick,.finder'))return
  const lock=app.querySelector('main')
  app.querySelectorAll('.under').forEach(el=>el.remove())
  lock.getAnimations().forEach(a=>a.cancel())
@@ -542,12 +1504,6 @@ function drop(e){
 }
 app.addEventListener('pointermove',track)
 for(const kind of ['pointercancel','pointerup','lostpointercapture'])app.addEventListener(kind,drop)
-back.addEventListener('pointerdown',e=>{e.preventDefault();back.setPointerCapture(e.pointerId);clearTimeout(hold);hold=setTimeout(()=>show(0),850)})
-for(const kind of ['pointerup','pointercancel','lostpointercapture'])back.addEventListener(kind,()=>clearTimeout(hold))
-addEventListener('contextmenu',e=>e.preventDefault())
-addEventListener('keydown',e=>{if(e.key==='Escape')show(0);if(/^[1-8]$/.test(e.key))show(+e.key);if(e.key==='ArrowUp'&&mode===2)show(3,route)})
-const direct=()=>show(/^0?[1-8]$/.test(location.hash.slice(1))?+location.hash.slice(1):0)
-addEventListener('hashchange',direct)
-direct()
+setupRoutes()
 
 </script></body></html>

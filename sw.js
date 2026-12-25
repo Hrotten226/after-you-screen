@@ -1,4 +1,4 @@
-const VERSION='1c501cd1390ff1'
+const VERSION='ee494f14285772'
 const PREFIX='afteryou-screen-'+new URL(self.registration.scope).pathname+'-'
 const KEY=PREFIX+VERSION
 const href=p=>new URL(p,self.registration.scope).href
@@ -15,8 +15,17 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ const older=(await caches.keys()).filter(k=>k.startsWith(PREFIX)&&k!==KEY)
  await self.clients.claim()
- await Promise.all((await caches.keys()).filter(k=>k.startsWith(PREFIX)&&k!==KEY).map(k=>caches.delete(k)))
+ await Promise.all(older.map(k=>caches.delete(k)))
+ if(older.length){
+  for(const c of await self.clients.matchAll({type:'window'})){
+   const u=new URL(c.url)
+   if(u.searchParams.get('open')==='2'&&!u.hash&&u.href.startsWith(self.registration.scope)){
+    c.navigate(self.registration.scope).catch(()=>{})
+   }
+  }
+ }
 })()))
 self.addEventListener('message',e=>{
  if(e.data!=='screenReady'||!e.ports[0])return
