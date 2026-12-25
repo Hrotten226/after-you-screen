@@ -1,4 +1,4 @@
-const VERSION='0a3212bec8c4d6'
+const VERSION='83af854a11eb15'
 const PREFIX='afteryou-screen-'+new URL(self.registration.scope).pathname+'-'
 const KEY=PREFIX+VERSION
 const href=p=>new URL(p,self.registration.scope).href

@@ -499,8 +499,8 @@ body[data-screen=lock]{--paper:#2b466e}
 #menu .state{font-variant-numeric:tabular-nums}
 @media(max-width:364px){#menu .panel button{padding:0 8px}#menu .panel .state{font-size:11.5px}}
 
-@supports(height:100dvh){#app{height:100dvh}}</style><body data-build="0a3212bec8c4d6"><div id="app"></div><button hidden id="back" aria-label="返回上一步，长按回选场"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8"/></svg></button><script>
-const buildID="0a3212bec8c4d6"
+@supports(height:100dvh){#app{height:100dvh}}</style><body data-build="83af854a11eb15"><div id="app"></div><button hidden id="back" aria-label="返回上一步，长按回选场"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8"/></svg></button><script>
+const buildID="83af854a11eb15"
 const app=document.getElementById('app'), number='010 0000 2716'
 let mode=0,route=0,wait,timer,hold,drag=null,starter=null
 const fill='fill="currentColor" stroke="none"'
@@ -1306,8 +1306,13 @@ function bindLock(main){
 function backEvents(){
  const back=homeAction()
  let longDone=false,handledAt=-1000
- back.onpointerdown=e=>{longDone=false;e.preventDefault();back.setPointerCapture(e.pointerId);clearTimeout(hold);hold=setTimeout(()=>{longDone=true;goMenu()},720)}
- back.onpointerup=e=>{clearTimeout(hold);handledAt=performance.now();if(!longDone&&preview&&mode)backOne()}
+ let stopTap=false
+ document.addEventListener('pointerdown',()=>{stopTap=false},true)
+ document.addEventListener('click',e=>{
+  if(stopTap){stopTap=false;e.preventDefault();e.stopImmediatePropagation()}
+ },true)
+ back.onpointerdown=e=>{longDone=false;e.preventDefault();back.setPointerCapture(e.pointerId);clearTimeout(hold);hold=setTimeout(()=>{stopTap=true;longDone=true;goMenu()},720)}
+ back.onpointerup=e=>{stopTap=true;clearTimeout(hold);handledAt=performance.now();if(!longDone&&preview&&mode)backOne()}
  back.onpointercancel=back.onlostpointercapture=()=>clearTimeout(hold)
  back.onclick=e=>{if(e.detail===0&&!longDone&&mode&&performance.now()-handledAt>500)backOne()}
  document.addEventListener('pointerdown',e=>{
@@ -1320,11 +1325,11 @@ function backEvents(){
   if(!f||!mode||e.pointerId!==f.id)return
   const x=e.clientX-f.x,y=Math.abs(e.clientY-f.y),now=performance.now()
   if(x>Math.min(88,innerWidth*.21)&&x>y*1.55&&f.x<innerWidth*.32&&!f.blocked){
-    e.preventDefault();drag=null;backOne();return
+    stopTap=true;e.preventDefault();drag=null;backOne();return
   }
   if(f.blocked||Math.abs(x)>12||y>12||now-f.t>340){lastBlank=null;return}
   if(lastBlank&&now-lastBlank.t<380&&Math.abs(lastBlank.x-f.x)<34&&Math.abs(lastBlank.y-f.y)<34){
-    lastBlank=null;drag=null;e.preventDefault();goMenu()
+    stopTap=true;lastBlank=null;drag=null;e.preventDefault();goMenu()
   }else lastBlank={x:f.x,y:f.y,t:now}
  },true)
 }
