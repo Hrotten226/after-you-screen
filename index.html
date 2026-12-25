@@ -495,12 +495,12 @@ body[data-screen=lock]{--paper:#2b466e}
 @media(orientation:landscape) and (min-aspect-ratio:6/5){
  .fromTab .kb .aux,.fromHome .kb .aux{height:max(calc(7 * var(--unit)),var(--safe))}
 }
-#app:has(main.dl-detail)+#back,#app:has(main .ct-overlay)+#back,#app:has(main .cmSheet:not([hidden]))+#back{visibility:hidden}
+.preview .dl-panel .dl-nav{padding-left:max(50px,var(--left))}
 #menu .state{font-variant-numeric:tabular-nums}
 @media(max-width:364px){#menu .panel button{padding:0 8px}#menu .panel .state{font-size:11.5px}}
 
-@supports(height:100dvh){#app{height:100dvh}}</style><body data-build="ee494f14285772"><div id="app"></div><button hidden id="back" aria-label="返回上一步，长按回选场"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8"/></svg></button><script>
-const buildID="ee494f14285772"
+@supports(height:100dvh){#app{height:100dvh}}</style><body data-build="0a3212bec8c4d6"><div id="app"></div><button hidden id="back" aria-label="返回上一步，长按回选场"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8"/></svg></button><script>
+const buildID="0a3212bec8c4d6"
 const app=document.getElementById('app'), number='010 0000 2716'
 let mode=0,route=0,wait,timer,hold,drag=null,starter=null
 const fill='fill="currentColor" stroke="none"'
@@ -1338,7 +1338,12 @@ function setupRoutes(){
  addEventListener('popstate',e=>{
   const n=at()
   if(n)enterTake(n,false)
-  else goMenu()
+  else if(mode&&take){
+   backOne()
+   if(mode&&take){
+    try{history.pushState({screenTake:take},'',menuURL.href.split('#')[0]+'#0'+take)}catch{goMenu()}
+   }
+  }else goMenu()
  })
  addEventListener('hashchange',()=>{const n=at();if(n&&n!==take)enterTake(n,false);if(!n&&take)goMenu()})
  addEventListener('keydown',e=>{
