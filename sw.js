@@ -1,4 +1,4 @@
-const VERSION='83af854a11eb15'
+const VERSION='0b1a4c04e99e32'
 const PREFIX='afteryou-screen-'+new URL(self.registration.scope).pathname+'-'
 const KEY=PREFIX+VERSION
 const href=p=>new URL(p,self.registration.scope).href
@@ -21,7 +21,7 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
  if(older.length){
   for(const c of await self.clients.matchAll({type:'window'})){
    const u=new URL(c.url)
-   if(u.searchParams.get('open')==='2'&&!u.hash&&u.href.startsWith(self.registration.scope)){
+   if(!u.hash&&u.href.startsWith(self.registration.scope)&&['','index.html'].includes(u.pathname.slice(new URL(self.registration.scope).pathname.length))){
     c.navigate(self.registration.scope).catch(()=>{})
    }
   }

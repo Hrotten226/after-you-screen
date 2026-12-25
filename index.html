@@ -137,11 +137,11 @@ main,.ghost,.under{position:absolute;inset:0;overflow:hidden;touch-action:none;d
 :root{--left:env(safe-area-inset-left,0px);--right:env(safe-area-inset-right,0px);--screen:100vh;--unit:1vh;--paper:#f2f2f7;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @supports(height:100dvh){:root{--screen:100dvh;--unit:1dvh}}
 html,body{width:100%;height:100%;padding:0;margin:0;overscroll-behavior:none}
-body{position:fixed;inset:0}
+body{position:absolute;top:0;left:0;height:var(--screen)}
 body[data-screen=pad],body[data-screen=chat]{--paper:#fff}
 body[data-screen=call]{--paper:#273649}
 body[data-screen=lock]{--paper:#2b466e}
-#app{position:fixed;inset:0;width:auto;height:var(--screen);max-width:none;margin:0;overflow:hidden;background:var(--paper)}
+#app{position:absolute;inset:0 0 auto;width:auto;height:var(--screen);max-width:none;margin:0;overflow:hidden;background:var(--paper)}
 #back{position:fixed;top:0;left:var(--left);border:0}
 #menu{padding-right:max(var(--right),5%,calc((100% - 520px)/2));padding-left:max(var(--left),5%,calc((100% - 520px)/2));-webkit-overflow-scrolling:touch}
 #menu header{flex:none}
@@ -499,8 +499,140 @@ body[data-screen=lock]{--paper:#2b466e}
 #menu .state{font-variant-numeric:tabular-nums}
 @media(max-width:364px){#menu .panel button{padding:0 8px}#menu .panel .state{font-size:11.5px}}
 
-@supports(height:100dvh){#app{height:100dvh}}</style><body data-build="83af854a11eb15"><div id="app"></div><button hidden id="back" aria-label="返回上一步，长按回选场"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8"/></svg></button><script>
-const buildID="83af854a11eb15"
+/* Sky: keypad numbers stay aligned with the number used on the printed insert. */
+.pad .num{letter-spacing:-.035em;font-weight:430}
+.pad .addnum{font-weight:500;letter-spacing:.005em}
+.pad .k,.pad .go{box-shadow:inset 0 1px 1.5px #ffffff83,inset 0 -1px 1.5px #17203d0d,0 1px 1px #09172b08;transition:background-color .23s,scale .21s var(--swift)}
+.pad .k{color:#08080a;background-color:#ededef;font-weight:425;letter-spacing:-.032em}
+.pad .k:not(.star):not(.hash):not(.plus) span{font-weight:665;letter-spacing:.16em}
+.pad .k:active{background-color:#c6c6cc;scale:.975;transition-duration:.045s}
+.pad .go{background-color:#2dc654;box-shadow:inset 0 1px 1.5px #ffffff73,inset 0 -1px 2px #1264301f,0 2px 5px #12643012}
+.pad .eraser{font-size:calc(.365 * var(--key))}
+.pad .notice{background:linear-gradient(140deg,#f7f8fbcf,#f1f2f6ec);-webkit-backdrop-filter:saturate(170%) blur(24px);backdrop-filter:saturate(170%) blur(24px);box-shadow:0 5px 19px #0e16201a,0 .5px 1px #1c23321c,inset 0 1px 1px #fffffff5,inset 0 -.5px 1px #ffffffbf;letter-spacing:-.006em}
+.pad .notice>div:last-child{min-width:0;flex:1}
+.pad .notice small{font-size:.8em;color:#676871;line-height:1.56}
+.pad .notice .nicon{box-shadow:inset 0 1px 2px #ffffff66}
+.pad .tabs>div{white-space:nowrap;gap:3px;font-weight:535;letter-spacing:-.013em;color:#232326;transition:color .18s}
+.pad .tabs .selected{color:#007aff}
+.pad .tabs svg{font-size:clamp(18px,calc(2.78 * var(--unit)),25px)}
+.pad .tabs>div:nth-child(4) svg{transform:scale(.88)}
+.pad .tabs>div:nth-child(5) svg{transform:scale(1.075)}
+@media(orientation:portrait) and (min-height:490px){
+ .pad .tabs,.pad.dl-detail>.tabs{position:relative;isolation:isolate;align-self:center;width:min(92%,458px);padding:0 1.25%;min-height:clamp(50px,calc(7.3 * var(--unit)),64px);margin:clamp(11px,calc(3.3 * var(--unit)),36px) 0 max(var(--safe),calc(2 * var(--unit)));border:0;border-radius:100px;background:linear-gradient(120deg,#fcfcfddc,#f5f5f7e8);-webkit-backdrop-filter:saturate(165%) blur(22px);backdrop-filter:saturate(165%) blur(22px);box-shadow:0 3px 16px #19213516,0 0 2px #25293811,inset 0 1px 1px #fff,inset 0 -1px 1px #fff8;gap:0}
+ .pad.dl-detail>.tabs{margin-top:0}
+ .pad.dl-detail>.tabs:before{display:none}
+ .pad .tabs>div{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(9.8px,2.63vw,11.5px);height:calc(100% - 8px);min-height:inherit}
+ .pad .tabs>div:before{content:"";position:absolute;inset:4px 0;z-index:-1;border-radius:100px;background-color:transparent;transition:background-color .13s}
+ .pad .tabs .selected:before{background-color:#e6e6ea}
+ .pad .tabs>div:active:before{background-color:#dcdce1}
+ .pad.withNote .tabs{margin-top:clamp(9px,calc(2.2 * var(--unit)),24px)}
+}
+@media(max-width:350px){.pad .tabs>div{font-size:9.5px}.pad .notice small{font-size:10px}.pad .k:not(.plus) span{font-size:max(6px,calc(.125 * var(--key)))}}
+@media(orientation:landscape) and (min-aspect-ratio:6/5){
+ .pad:not(.dl-detail) .tabs>div{font-size:clamp(8px,1.49vw,11px)}
+ .pad:not(.dl-detail) .tabs svg{font-size:clamp(15px,3vw,24px)}
+}
+/* Jack: composer, recipient, active letter and language picker. */
+.chat.cmScene .compose{border-bottom:0;background:linear-gradient(#f5f5f7,#fafafc 52%,#fff)}
+.chat.cmScene .compose h3{font-size:clamp(16px,4.3vw,18px);font-weight:615;letter-spacing:-.025em}
+.chat.cmScene .compose h3 span{font-size:clamp(15px,4vw,17px);font-weight:440}
+.chat.cmScene .recipient{border-top:0;border-bottom:.5px solid #c9c9cf;color:#808089;letter-spacing:-.012em}
+.chat.cmScene .cmTo{min-width:4px}
+.chat.cmScene .cmToken{background:#e2efff;border-radius:10px}
+.chat.cmScene footer .bubble,.chat.cmScene footer .plus{border:0;background:linear-gradient(140deg,#fff,#fdfdfe);box-shadow:0 1px 6px #03062115,0 0 0 .45px #0407170d,inset 0 1px 1px #fff}
+.chat.cmScene footer .plus{color:#18181a;font-size:21px}
+.chat.cmScene footer .bubble{padding-left:15px}
+.chat.cmScene footer .cmHint:before{color:#9999a0}
+.chat.cmScene .kb{background:linear-gradient(160deg,#e0e1e6,#d9dce2);box-shadow:inset 0 .5px 0 #ffffffcd;color:#111114}
+.chat.cmScene .kb .cmRow button:not(.cmFace){border-radius:clamp(6px,2.15vw,10px);box-shadow:0 .65px 1.3px #54586533,inset 0 1px 1px #ffffff91;font-weight:420}
+.chat.cmScene .kb .cmRow .cmMod:not(.cmCap){background-color:#c4c8d0}
+.chat.cmScene .kb .cmRow button:active{background-color:#aeb4bf;filter:none}
+.chat.cmScene .kb .aux{color:#222329}
+.chat.cmScene .kb .cmRow button[data-cm=type]:active{background:#fff;z-index:3;scale:1.28;translate:0 -23%;box-shadow:0 2px 7px #43485936}
+.chat.cmScene .kb .cmRow button[data-cm=type]:first-child:active{transform-origin:0 50%}
+.chat.cmScene .kb .cmRow button[data-cm=type]:last-child:active{transform-origin:100% 50%}
+@media(min-height:581px){.chat.cmScene .kb{border-radius:clamp(13px,4vw,20px) clamp(13px,4vw,20px) 0 0;padding-top:min(calc(1.22 * var(--unit)),11px)}.chat.cmScene footer .bubble{min-height:40px}.chat.cmScene footer .plus{width:38px;height:38px}.chat.cmScene footer{padding-bottom:11px}}
+@media(orientation:landscape) and (max-height:545px){.chat.cmScene .compose h3,.chat.cmScene .compose h3 span{font-size:min(calc(4.5 * var(--unit)),17px)}}
+
+/* The capture default has no visible back affordance, even during a swap. */
+body:not(.preview) #back svg {display:none}
+body:not(.preview) #back{width:42px;height:42px;top:var(--top)}
+body.fromTab.reducedTab:not(.preview) #back{top:0}
+:root {font-synthesis:none}
+#menu .switches [aria-pressed=true]{font-weight:600}
+#menu .state #launchState {color:#535860}
+#menu .state[data-ready=yes] #launchState{color:#226447}
+.timeblock strong{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;font-weight:640;letter-spacing:-.045em;line-height:1.03;transform:translateX(-.016em);color:#f7fafff7}
+.lock .timeblock>svg{font-size:21px;margin-bottom:calc(1.36 * var(--unit))}
+.lock .timeblock span{font-size:clamp(17px,4.96vw,24px);font-weight:480;letter-spacing:0}
+.lock .lquick{width:82%;left:9%;bottom:max(calc(6.1 * var(--unit)),calc(var(--safe) + 17px))}
+.lquick span{font-size:min(6vw,calc(3.72 * var(--unit)),27px);background:linear-gradient(125deg,#191f2777,#24263051);box-shadow:inset 1px 1px 1px #ffffff42,inset -.65px -.7px .9px #ffffff4a,0px 2px 8px #0002;backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
+.lquick .lit{color:#16191d;background:#fafafaf5}
+.lock .unlock{font-size:clamp(12px,3.5vw,16px);font-weight:440;bottom:max(24px,calc(var(--safe) + 1px));letter-spacing:0}
+.call{--key:min(19.4vw,calc(9.6 * var(--unit)),88px);--dock-end:max(calc(7.6 * var(--unit)),calc(var(--safe) + 18px))}
+.call .glass{background:radial-gradient(ellipse 118% 75% at 1% 51%,#45999475,transparent 78%),radial-gradient(ellipse 96% 59% at 86% 9%,#899bad8c,transparent 99%),radial-gradient(ellipse 148% 55% at 90% 84%,#47476899,transparent 78%),linear-gradient(158deg,#335564,#29495d 58%,#0d2634)}
+.call.jack .glass{background:radial-gradient(105% 65% at 2% 4%,#bb9d7f9c,transparent 86%),radial-gradient(100% 80% at 20% 84%,#8660647a,transparent 86%),radial-gradient(150% 67% at 90% 78%,#5257797d,transparent 87%),linear-gradient(158deg,#716b67,#3c4253 53%,#1e2b3b)}
+.callhead{margin-top:max(calc(13 * var(--unit)),calc(var(--top) + 19px))}
+.callhead h2{font-size:min(8.55vw,calc(5.48 * var(--unit)),44px);letter-spacing:-.021em;font-weight:430}
+.callhead .info{font-size:clamp(16px,min(4.65vw,calc(2.65 * var(--unit))),23px);margin-top:calc(.76 * var(--unit));letter-spacing:0;font-weight:400;opacity:.82}
+.callhead .final{opacity:1;font-weight:520;font-size:clamp(19px,min(5.75vw,calc(3.5 * var(--unit))),27px)}
+.call .calltools,.call .actions:not(.single){width:min(85.8%,394px);margin:auto 0 var(--dock-end);flex:none}
+.call .calltools {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:min(calc(3.05 * var(--unit)),6.85vw,30px)}
+.calltools>div,.call .actions:not(.single)>div,.call .incoming>div{font-size:clamp(12.5px,min(3.66vw,calc(1.98 * var(--unit))),16px);line-height:1.22;gap:clamp(4px,calc(.83 * var(--unit)),8px);letter-spacing:-.013em;font-weight:400;min-width:0}
+.call .calltools>div{cursor:pointer;opacity:1}
+.call .label{white-space:nowrap}
+.disc,.phone.abort{background:linear-gradient(148deg,#ffffff2a,#ffffff1c 68%,#ffffff23);box-shadow:inset 0 .9px .8px #ffffff5e,inset .85px .2px 1px #ffffff33,inset -.85px -.85px 1.3px #ffffff2c,inset 0 -1px 3px #b7cefb24,0 .65px 2px #0c1e341a}
+.calltools .disc svg,.lquick svg{overflow:visible}
+.calltools .disc{font-size:calc(.462 * var(--key))}
+[data-tool=speaker] .disc{font-size:calc(.525 * var(--key))}
+[data-tool=video] .disc{font-size:calc(.50 * var(--key))}
+[data-tool=more] .disc{font-size:calc(.485 * var(--key))}
+[data-tool=pad] .disc{font-size:calc(.455 * var(--key))}
+.call .end{background:#ff383c;box-shadow:inset .4px .6px 1px #fff4,inset -.4px -.6px 1px #fa9a9057,0 1px 2px #0001}
+.call .phone{font-size:calc(.513 * var(--key))}
+.call .phone.end svg{transform:rotate(135deg) scale(.94);overflow:visible}
+.call .phone.abort svg{stroke-width:2.55;width:.77em;height:.77em}
+.call .phone.answer,.call .phone.retry{background:#31ca5c;box-shadow:inset .5px .8px 1px #fff4,0 1px 2px #0001}
+.call .actions:not(.single)>div,.call .incoming>div{width:33.333%}
+.call .incoming{width:min(85.8%,394px);margin-bottom:min(calc(6.5 * var(--unit)),66px);margin-top:0}
+.call .incoming+.actions{margin-top:0}
+.call .incoming svg{font-size:min(7.15vw,calc(4.6 * var(--unit)),31px)}
+.call.ct-typing .calltools{display:none}
+@media(max-height:560px){
+ .call{--dock-end:max(calc(5.1 * var(--unit)),calc(var(--safe) + 7px))}
+ .lock .unlock{font-size:11px;bottom:max(var(--safe),14px)}
+ .lock .lquick{bottom:max(calc(var(--safe) + 12px),calc(6 * var(--unit)))}
+ .call .calltools{row-gap:calc(2.5 * var(--unit))}
+}
+@media(orientation:landscape) and (min-aspect-ratio:6/5) {
+ .call{--key:min(calc(15 * var(--unit)),10.4vw,76px);--dock-end:max(calc(6.7 * var(--unit)),var(--safe))}
+ .call:not(.ct-typing) .calltools{display:flex;width:min(calc(96% - var(--left) - var(--right)),688px);justify-content:space-around;align-items:start}
+ .call .calltools>div {font-size:min(2.6vw,calc(3.8 * var(--unit)),14px);width:16.6%}
+ .call .actions:not(.single),.call .incoming{width:min(61%,420px)}
+ .call .incoming{margin-bottom:calc(4 * var(--unit))}
+ .call .callhead{margin-top:max(calc(12 * var(--unit)),calc(var(--top) + 6px))}
+ .lock .timeblock>svg{font-size:min(calc(5 * var(--unit)),22px)}
+ .lock .timeblock span{font-size:min(calc(5 * var(--unit)),22px)}
+}
+/* Keep controls in front of the absolutely positioned blur when WAAPI ends. */
+.ct-keypanel .ct-digits{position:relative;z-index:1}
+.call .ct-keypanel .ct-hide{bottom:max(calc(8.7 * var(--unit)),calc(var(--safe) + 10px))}
+@media(max-height:744px){.call .ct-keypanel .ct-hide{bottom:max(calc(6.5 * var(--unit)),calc(var(--safe) + 7px))}}
+@media(orientation:landscape) and (min-aspect-ratio:6/5){
+ .call.ct-typing .ct-keypanel .ct-hide{bottom:calc(max(var(--safe),calc(17 * var(--unit))) - max(var(--safe),calc(9 * var(--unit))))}
+}
+@media(orientation:landscape) and (max-height:390px){.chat.cmScene footer{min-height:39px;align-items:center}}
+@media(orientation:portrait) and (max-height:420px){
+ .pad .phone,.call .phone{width:max(39px,var(--key));height:max(39px,var(--key));justify-self:center;align-self:center}
+ .pad .tabs{margin-top:calc(1.4 * var(--unit))}
+ .pad .tabs>div{gap:1px}
+ .pad .tabs svg{font-size:16px}
+}
+.fromTab.reducedTab .lock .timeblock{margin-top:max(calc(5 * var(--unit)),calc(var(--top) + 4px))}
+.fromTab.reducedTab .chat{--chatTop:var(--top)}
+.fromTab.reducedTab:not(.preview) .pad.withNote{padding-top:calc(var(--top) + 7px)}
+</style><body data-build="0b1a4c04e99e32"><div id="app"></div><button hidden id="back" aria-label="返回上一步，长按回选场"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8"/></svg></button><script>
+const buildID="0b1a4c04e99e32"
 const app=document.getElementById('app'), number='010 0000 2716'
 let mode=0,route=0,wait,timer,hold,drag=null,starter=null
 const fill='fill="currentColor" stroke="none"'
@@ -510,16 +642,21 @@ const solid=d=>icon('<path '+fill+' d="'+d+'"/>')
 const phone=solid('M6.74 2.65c.82-.09 1.29.5 1.49 1.26l.9 3.77c.17.7.06 1.06-.48 1.6L7.2 10.69c1.24 2.65 3.44 4.84 6.1 6.1l1.43-1.46c.55-.54.95-.62 1.58-.46l3.76.91c.81.21 1.32.7 1.25 1.52l-.24 2.81c-.08.96-.84 1.72-1.78 1.71C10.82 21.7 2.31 13.17 2.18 4.71c0-.97.75-1.7 1.71-1.8Z')
 const message=solid('M12 2C5.98 2 1 5.87 1 11.07c0 3.02 1.79 5.65 4.6 7.32-.18 1.2-.97 2.53-2.29 3.61 2.43-.2 4.31-.88 5.72-2.11 1 .19 1.97.28 2.97.28 6.07 0 11-3.99 11-9.1S18.07 2 12 2Z')
 const chatPlus=icon('<circle cx="12" cy="12" r="9.75"/><path d="M7 12h10m-5-5v10"/>')
-const dots=icon([4,12,20].map(y=>[4,12,20].map(x=>'<circle cx="'+x+'" cy="'+y+'" r="2.23" '+fill+'/>').join('')).join(''))
+const dots=icon([5.3,12,18.7].map(y=>[5.3,12,18.7].map(x=>'<circle cx="'+x+'" cy="'+y+'" r="2.15" '+fill+'/>').join('')).join(''))
 const clock=icon('<circle cx="12" cy="12" r="10"/><path d="M12 5.5V12l4.5 2.5"/>')
 const contacts=icon('<circle cx="12" cy="12" r="10.2"/><circle cx="12" cy="9.3" r="3.85" '+fill+'/><path '+fill+' d="M4.3 18.5C5 12 19 12 19.7 18.5Q12 25.8 4.3 18.5"/>')
 const mic=icon('<rect x="9" y="2" rx="3" width="6" height="13"/><path d="M5 10v1a7 7 0 0 0 14 0v-1m-7 8v4m-3 0h6"/>')
-const tools=[['静音',path('M8.5 10V6a3.5 3.5 0 1 1 7 0v6M5 10v1a7 7 0 0 0 11 5.7M19 10v1q0 2-1 3.5M12 18v4M8 22h8M3 3l18 18')],['键盘',dots],['免提',icon('<path '+fill+' d="M1 8h5l6-5v18l-6-5H1Z"/><path d="M15 8.5q3.5 3.5 0 7M18 6q6 6 0 12M21 3.5q7.5 8.5 0 17"/>')],['添加通话',path('M3 12h18M12 3v18')],['视频',solid('M3 5h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M18 10l5-4v12l-5-4Z')],['通讯录',contacts]]
-const toolsUI='<div class="calltools">'+tools.map(([name,glyph])=>'<div><span class="disc">'+glyph+'</span>'+name+'</div>').join('')+'</div>'
+// Drawn in optical boxes with clearance for the full stroke.
+const speaker=icon('<path '+fill+' d="M2.3 10.35Q2.3 8.9 3.72 8.9H6L10.43 5c.99-.87 1.98-.44 1.98.88v14.26c0 1.32-1.01 1.76-2 .87L6 17.14H3.72q-1.42 0-1.42-1.45Z"/><path stroke-width="1.9" d="M15.6 9.9a4.5 4.5 0 0 1 0 6.2M18.58 7.18a8.65 8.65 0 0 1 0 11.64M21.53 4.41a12.8 12.8 0 0 1 0 17.18"/>','0 0 28 26')
+const mute=icon('<path '+fill+' d="M8.6 5.23A3.6 3.6 0 0 1 15.8 5.4v6.09a4 4 0 0 1-.18 1.18ZM8.6 9.26l5.51 5.53a3.6 3.6 0 0 1-5.51-3.03Z"/><path stroke-width="1.85" d="m3.45 3.46 17.2 17.2M5.35 10.7v.96a6.86 6.86 0 0 0 11.32 5.2m2.08-3.12a7.9 7.9 0 0 0 .32-2.08v-.96M12.2 18.7v2.82M9 21.52h6.4"/>')
+const camCall=solid('M1.6 7.7A2.7 2.7 0 0 1 4.3 5h9.1a2.7 2.7 0 0 1 2.7 2.7v8.6a2.7 2.7 0 0 1-2.7 2.7H4.3a2.7 2.7 0 0 1-2.7-2.7Zm16 1.97 3.77-2.91q1.28-.86 1.28.7v9.08q0 1.56-1.28.7l-3.77-2.91Z')
+const moreGlyph=icon([5,12,19].map(x=>'<circle cx="'+x+'" cy="12" r="1.96" '+fill+'/>').join(''))
+const tools=[['扬声器',speaker,'speaker'],['FaceTime',camCall,'video'],['静音',mute,'mute'],['更多',moreGlyph,'more'],['结束',phone,'end'],['键盘',dots,'pad']]
+const toolsUI='<div class="calltools">'+tools.map(([name,glyph,key])=>'<div data-tool="'+key+'">'+(key==='end'?'<button class="phone end" aria-label="结束通话">'+phone+'</button>':'<span class="disc">'+glyph+'</span>')+'<span class="label">'+name+'</span></div>').join('')+'</div>'
 const tabs=[['个人收藏',solid('M12 1l3.3 7.1L23 9.2l-5.5 5.5 1.4 7.7L12 18.7l-6.9 3.7 1.4-7.7L1 9.2l7.7-1.1Z')],['最近通话',clock],['通讯录',contacts],['拨号键盘',dots],['语音留言',icon('<circle cx="6" cy="12" r="5"/><circle cx="18" cy="12" r="5"/><path d="M6 17h12"/>')]]
-const lockicon=icon('<rect x="5" y="10" rx="2.5" width="14" height="12" '+fill+'/><path d="M8 10V6a4 4 0 0 1 8 0v4"/>')
-const torch=solid('M7 2h10v2H7zm0 3h10v1.5L15 10v10c0 3-6 3-6 0V10L7 6.5Zm4 7v4h2v-4Z')
-const camera=icon('<path '+fill+' fill-rule="evenodd" d="M2 6h4l1.5-2.5h9L18 6h4q1.5 0 1.5 2v10.5q0 2-2 2h-19q-2 0-2-2V8q0-2 1.5-2M12 8.1a5 5 0 1 0 0 10 5 5 0 1 0 0-10M12 9.5a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 1 0 0-7.2"/>')
+const lockicon=icon('<path stroke-width="2.4" d="M7.65 10V7a4.35 4.35 0 0 1 8.7 0v3"/><rect '+fill+' x="4" y="9" width="16" height="13.2" rx="2.8"/>')
+const torch=icon('<path fill-rule="evenodd" '+fill+' d="M7.2 2.45A.95.95 0 0 1 8.15 1.5h7.7a.95.95 0 0 1 .95.95V4H7.2ZM7.2 5.2h9.6v.6c0 2.18-2.08 3.2-2.08 5.1v9.03a2.72 2.72 0 1 1-5.44 0V10.9c0-1.9-2.08-2.92-2.08-5.1Zm3.4 6.55v2a1.4 1.4 0 0 0 2.8 0v-2a1.4 1.4 0 0 0-2.8 0Z"/><circle '+fill+' cx="12" cy="13.6" r=".92"/>')
+const camera=icon('<path '+fill+' fill-rule="evenodd" d="M1.2 8.3a2.55 2.55 0 0 1 2.55-2.55H6Q7 5.75 7.54 4.6t1.89-1.15h5.14q1.36 0 1.89 1.15T18 5.75h2.25a2.55 2.55 0 0 1 2.55 2.55v9.57a2.55 2.55 0 0 1-2.55 2.55H3.75a2.55 2.55 0 0 1-2.55-2.55Zm10.8-.29a4.93 4.93 0 1 0 0 9.86 4.93 4.93 0 1 0 0-9.86Zm0 1.73a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 1 1 0-6.4Zm6.78-2.25a.89.89 0 1 0 0 1.78.89.89 0 1 0 0-1.78Z"/>')
 const signal=icon([5,8,11,14].map((h,i)=>'<rect y="'+(14-h)+'" x="'+i*5+'" width="3.7" height="'+h+'" rx="1.2" opacity="'+(i===3?.36:1)+'"/>').join(''),'0 0 19 14')
 const wifi=icon('<path d="M0 4.2q10-8.4 20 0l-2.35 2.25Q10 0 2.35 6.45ZM3.7 7.9q6.3-5.5 12.6 0L14 10.1q-4-3-8 0ZM7.4 11.45q2.6-2.4 5.2 0L10 14Z"/>','0 0 20 14')
 const battery='<svg class="battery" viewBox="0 0 29 14"><rect x="1" y=".75" width="24" height="12.5" rx="3.6" stroke="currentColor" stroke-width="1.1" opacity=".43" fill="none"/><rect x="2.5" y="2.2" rx="2.2" width="17.6" height="9.6"/><path d="M27 4.6q3.4 2.4 0 4.8Z" opacity=".5"/></svg>'
@@ -530,7 +667,7 @@ function menu(){
  const btn=(n,text,sub)=>'<button class="'+(n>6?'alt':'')+'" onclick="start('+n+')"><em>0'+n+'</em>'+text+'<i>'+sub+'</i></button>'
  const sky='<section><h2><i class="avatar"></i>Sky <span>灰绿壳</span></h2><div class="rows">'+btn(1,'面试通知和号码','第一场')+btn(2,'锁屏 · 上滑解锁','第二场')+btn(3,'号码保留，未拨出','第二场')+btn(7,'对方忙线','第二场 · 2 秒')+btn(8,'无人接听','第二场 · 6 秒')+'</div></section>'
  const jack='<section><h2><i class="avatar brown"></i>Jack <span>棕壳</span></h2><div class="rows">'+btn(4,'新信息','第三场')+btn(5,'来电，暂不接听','第三场')+btn(6,'接听计时','第三场')+'</div></section>'
- return '<header><div class="emblem">'+phone+'</div><div><h1>在你之后</h1><small>手机道具 · 无声模拟</small></div></header>'+panel()+transport()+ (role==='jack'?jack+sky:sky+jack)+'<div class="notes"><b>双击空白回选场，向右滑退一步。</b>07、08 上滑后拨号。04 点空白信息框来电，先点收件人可打字。长按左上角也能回选场。</div>'
+ return '<header><div class="emblem">'+phone+'</div><div><h1>在你之后</h1><small>手机道具 · 无声模拟　3.1</small></div></header>'+panel()+transport()+ (role==='jack'?jack+sky:sky+jack)+'<div class="notes"><b>双击空白回选场，向右滑退一步。</b>07、08 上滑后拨号。04 点空白信息框来电，先点收件人可打字。长按左上角也能回选场。</div>'
 }
 function pad(i,r){
  const notice='<div class="notice"><div class="nicon">'+message+'</div><div><small>现在</small><b>面试通知</b><p>制片人面试，最后一个名额。电话登记，先到先得。</p></div></div>'
@@ -555,7 +692,7 @@ function call(i,r){
  }else if(failed){
  ui+='<div class="actions">'+phoneButton('abort',path('M4 4l16 16M20 4L4 20'),'取消','show(3,route)')+phoneButton('retry',phone,'重拨','show(9,route)')+'</div>'
  }else{
- ui+=toolsUI+'<div class="actions single">'+phoneButton('end',phone,'挂断',connected?'show(0)':'show(3,route)')+'</div>'
+ ui+=toolsUI
  }
  return ui
 }
@@ -694,7 +831,7 @@ function bindDial(main,i,r){
     actions['i'+j]=()=>card(raw,()=>recent())
     actions['d'+j]=()=>{ds.recent.splice(j,count);recent(false,ds.recent.length>0)}
     return '<div class="dl-history">'+(editing?control('d'+j,'删除','dl-red'):'')+
-     control('r'+j,'<span><b>'+esc(contact(raw)?.name||dialFormat(raw))+(count>1?' ('+count+')':'')+'</b><small>已拨电话</small></span><time>14:36</time>','dl-line')+
+     control('r'+j,'<span><b>'+esc(contact(raw)?.name||dialFormat(raw))+(count>1?' ('+count+')':'')+'</b><small>已拨电话</small></span><time>'+propTime()+'</time>','dl-line')+
      control('i'+j,info,'dl-info')+'</div>'
    }).join('')
   }
@@ -763,7 +900,7 @@ function bindDial(main,i,r){
  }
  function readNote(){
   const text=note.querySelector('p').textContent
-  shell('面试通知','<div class="dl-thread"><time>今天 14:36</time><div>'+esc(text)+'<br>'+control('use',esc(number))+'</div></div>',{use:()=>loadRaw(number)})
+  shell('面试通知','<div class="dl-thread"><time>今天 '+propTime()+'</time><div>'+esc(text)+'<br>'+control('use',esc(number))+'</div></div>',{use:()=>loadRaw(number)})
  }
  tabList.forEach((el,n)=>pressable(el,tabs[n][0],()=>phonePage(n)))
  if(note)pressable(note,'面试通知',readNote)
@@ -831,8 +968,10 @@ function bindTools(main,i,r){
    display=title
    holder=layer=make('div','ct-keypanel')
    main.classList.add('ct-typing')
-   controls.after(holder)
-   restore=()=>{title.textContent=previous;title.classList.remove('ct-number');pop(controls,7)}
+   const tray=make('div','actions single'),pos=make('div','')
+   const end=controls.querySelector('.end'),home=end.parentNode
+   pos.append(end);tray.append(pos);controls.after(holder,tray)
+   restore=()=>{home.prepend(end);tray.remove();title.textContent=previous;title.classList.remove('ct-number');pop(controls,7)}
    title.classList.add('ct-number')
 
   }
@@ -881,17 +1020,26 @@ function bindTools(main,i,r){
  }
  if(controls){
   const toggle=el=>el.setAttribute('aria-pressed',String(el.getAttribute('aria-pressed')!=='true'))
-  const actions=[
-   toggle,()=>keypad(false),toggle,()=>keypad(true),
-   ()=>openSheet('视频通话不可用',[['好',dismiss]]),
-   ()=>{const list=openSheet('通讯录');if(dialSession.people.length){
+  const showPeople=()=>{
+   const list=openSheet('通讯录')
+   if(dialSession.people.length){
     for(const p of dialSession.people)button(list,p.name||dialFormat(p.raw),()=>openSheet(dialFormat(p.raw),[['完成',dismiss]]))
     return
    }
    const empty=make('div','ct-empty','没有联系人')
-    const glyph=make('span','');glyph.innerHTML=contacts;empty.prepend(glyph);list.append(empty)}
-  ]
-  Array.from(controls.children).forEach((el,k)=>on(el,actions[k],k===0||k===2))
+   const glyph=make('span','');glyph.innerHTML=contacts;empty.prepend(glyph);list.append(empty)
+  }
+  const actions={
+   speaker:toggle,mute:toggle,pad:()=>keypad(false),
+   video:()=>openSheet('FaceTime 视频通话不可用',[['好',dismiss]]),
+   more:()=>openSheet('更多',[['添加通话',()=>keypad(true)],['通讯录',showPeople]]),
+   end:()=>i===6?show(0):show(3,route)
+  }
+  for(const el of controls.children){
+   const k=el.dataset.tool
+   if(k==='end'){el.querySelector('button').onclick=actions.end;el.querySelector('.label').onclick=actions.end;continue}
+   on(el,actions[k],k==='speaker'||k==='mute')
+  }
  }
 }
 
@@ -1049,7 +1197,7 @@ function bindCompose(main,i,r){
   if(!fields.to.trim()){select('to');return}
   if(!value)return
   if(!lockedTo){
-   const stamp=document.createElement('small');stamp.textContent='今天 14:36';thread.append(stamp)
+   const stamp=document.createElement('small');stamp.textContent='今天 '+propTime();thread.append(stamp)
    lockedTo=true;one('h3').firstChild.nodeValue='信息';one('.cmPick').hidden=true
   }
   const msg=document.createElement('div');msg.className='cmSent';msg.textContent=value
@@ -1172,14 +1320,56 @@ function screenChanged(){
  document.body.classList.toggle('realBars',touchDevice&&!inFull()&&!matchMedia('(display-mode: fullscreen)').matches)
  updatePanel()
 }
+// Standalone WebKit can return a dynamic height that excludes the status
+// area even though the compositor paints right underneath it. Measure the
+// actual fixed containing block too. Use the physical height only for a
+// single full-width phone window, never a regular browser tab with toolbars.
+const frameProbe=document.createElement('div')
+frameProbe.style.cssText='position:fixed;inset:0;visibility:hidden;pointer-events:none;padding-top:var(--top);'
+document.body.append(frameProbe)
 function resizeApp(){
- const vv=window.visualViewport
- const h=vv&&vv.scale===1?vv.height:window.innerHeight
- if(!h)return
+ const root=document.documentElement,vv=window.visualViewport
+ if(vv&&Math.abs(vv.scale-1)>.015)return
+ const measured=frameProbe.getBoundingClientRect()
+ const top=parseFloat(getComputedStyle(frameProbe).paddingTop)||0
+ const width=Math.round(vv?.width||innerWidth)
+ const visible=vv?.height||innerHeight
+ if(!visible||!width)return
+ let h=visible
+ if(ios){
+  const sw=screen.width,sh=screen.height
+  const rotated=width>visible&&sw<sh
+  const frameW=rotated?sh:sw,frameH=rotated?sw:sh
+  const phone=Math.abs(frameW-width)<2 && Math.min(frameH,frameW)<620
+  const diff=frameH-visible,underBar=top>0&&Math.abs(diff-top)<2
+  const limit=Math.max(80,top+16)
+  if(phone&&diff>=0&&diff<=limit&&(shell()||inFull()||underBar)){
+   h=frameH
+  }else if(visible<=measured.height&&measured.height-visible<=limit&&(shell()||underBar||Math.abs(measured.height-innerHeight)<1&&Math.abs(innerHeight-visible)<2)){
+   h=measured.height
+  }
+ }
+ h=Math.ceil(h)
  document.body.classList.toggle('reducedTab',ios&&!shell()&&screen.height-h>74&&innerHeight>innerWidth)
- const root=document.documentElement
- root.style.setProperty('--screen',Math.ceil(h)+'px')
+ root.style.setProperty('--screen',h+'px')
  root.style.setProperty('--unit',h/100+'px')
+}
+function refreshSize(){
+ resizeApp()
+ requestAnimationFrame(resizeApp)
+ setTimeout(resizeApp,320)
+}
+window.addEventListener('orientationchange',refreshSize)
+window.addEventListener('load',refreshSize,{once:true})
+function propTime(d=new Date()){
+ const two=n=>String(n).padStart(2,'0')
+ return document.body.classList.contains('realBars')||ios ? two(d.getHours())+':'+two(d.getMinutes()) : '14:36'
+}
+function updateClock(){
+ const item=document.querySelector('main.lock .timeblock strong')
+ if(!item)return
+ const value=propTime()
+ if(item.textContent!==value)item.textContent=value
 }
 async function keepAwake(){
  if(!navigator.wakeLock||!mode||awakeLock||document.visibilityState!=='visible')return
@@ -1195,11 +1385,11 @@ function awakeForTake(){
 }
 for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,()=>{resizeApp();screenChanged()})
 window.addEventListener('resize',resizeApp)
-window.addEventListener('pageshow',()=>{resizeApp();screenChanged();awakeForTake()})
+window.addEventListener('pageshow',()=>{refreshSize();screenChanged();awakeForTake();updateClock()})
 if(window.visualViewport)visualViewport.addEventListener('resize',resizeApp)
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installer=e;updatePanel()})
 window.addEventListener('appinstalled',()=>{installer=null;updatePanel()})
-document.addEventListener('visibilitychange',()=>{resizeApp();awakeForTake()})
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshSize();updateClock()}awakeForTake()})
 function offlineStatus(text,ok=false){readyOffline=ok;offlineState=text;updatePanel()}
 async function checkReady(){
  try{
@@ -1232,7 +1422,7 @@ screenChanged()
 prepareCache()
 
 let take=0,lastTake=0,quick=null,tip=false,flash=false,edgeTouch=null,lastBlank=null
-let preview=!shell()
+let preview=false
 try{lastTake=Number(sessionStorage.getItem('afterYouTake'))||0}catch{}
 const menuURL=new URL(location.href)
 menuURL.hash=['sky','jack'].includes(role)?role:''
@@ -1276,7 +1466,7 @@ function bindNavigation(main,i,r){
  modeUI()
  if(i===9)rememberCall(dialValue())
  bindDial(main,i,r);bindTools(main,i,r);bindCompose(main,i,r)
- if(i===2)bindLock(main)
+ if(i===2){bindLock(main);updateClock();timer=setInterval(updateClock,500)}
  if(i===9||i===10){
   const el=main.querySelector('.callhead h2')
   if(el&&el.textContent.length>14)el.style.fontSize='min('+Math.min(7.6,148/el.textContent.length)+'vw,4.7dvh,34px)'
@@ -1312,7 +1502,7 @@ function backEvents(){
   if(stopTap){stopTap=false;e.preventDefault();e.stopImmediatePropagation()}
  },true)
  back.onpointerdown=e=>{longDone=false;e.preventDefault();back.setPointerCapture(e.pointerId);clearTimeout(hold);hold=setTimeout(()=>{stopTap=true;longDone=true;goMenu()},720)}
- back.onpointerup=e=>{stopTap=true;clearTimeout(hold);handledAt=performance.now();if(!longDone&&preview&&mode)backOne()}
+ back.onpointerup=e=>{stopTap=true;clearTimeout(hold);handledAt=performance.now();if(!longDone&&mode)backOne()}
  back.onpointercancel=back.onlostpointercapture=()=>clearTimeout(hold)
  back.onclick=e=>{if(e.detail===0&&!longDone&&mode&&performance.now()-handledAt>500)backOne()}
  document.addEventListener('pointerdown',e=>{
@@ -1392,7 +1582,9 @@ function show(i,r=0){
  clearTimeout(wait);clearInterval(timer);clearTimeout(hold)
  const prev=mode,source=app.querySelector('main'),dx=drag
  const yof=el=>el?el.offsetTop+el.offsetHeight*.5:0
- const y=source?yof(source.querySelector('.num')):0
+ const beforeEnd=source?.querySelector('button.go,button.answer,button.retry')
+ const origin=beforeEnd?.getBoundingClientRect()
+ const y=source?.querySelector('.num')?.getBoundingClientRect()
  app.querySelectorAll('.ghost,.under').forEach(el=>el.remove())
  const main=document.createElement('main')
  if(!i)main.id='menu'
@@ -1420,19 +1612,19 @@ function show(i,r=0){
   main.querySelectorAll('.grid,.dialhead,.tabs').forEach(el=>tween(el,[{transform:t(12*(1-p),.936+.064*p),opacity:.63+.37*p},{transform:t(),opacity:1}],duration+75,0,settle))
  }else if(prev===3&&i===9){
   const old=ghost(source,true)
-  old.querySelector('.num').style.visibility='hidden'
+  old.querySelector('.num').style.visibility='hidden';old.querySelector('.go').style.visibility='hidden'
   const glass=get('.glass')
   main.style.background='transparent'
   retire(old,[{opacity:1},{opacity:1}],350)
   tween(glass,[{opacity:0},{opacity:1}],280)
-  tween(get('.callhead h2'),[{transform:t(y-yof(get('.callhead'))+13,.99),color:'#090a0c'},{transform:t(),color:'#fff'}],430)
+  tween(get('.callhead h2'),[{transform:t(y?y.y+y.height/2-yof(get('.callhead h2'))-get('.callhead').offsetTop:0,.99),color:'#090a0c'},{transform:t(),color:'#fff'}],430)
   old.querySelector('.topline').style.visibility='hidden'
   old.querySelector('.homeLine').style.visibility='hidden'
   tween(get('.topline'),[{color:'#090a0c'},{color:'#fff'}],280)
   slide(get('.info'),12,105,335)
  }else if((prev===9&&i===10)||(prev===10&&i===9)||(prev===5&&i===6)){
   const old=ghost(source,true)
-  old.querySelectorAll('.glass,.callhead h2,.homeLine,.topline').forEach(el=>el.style.visibility='hidden')
+  old.querySelectorAll('.glass,.callhead h2,.homeLine,.topline,.answer,.retry').forEach(el=>el.style.visibility='hidden')
   main.style.background='transparent'
   old.style.background='transparent'
   main.prepend(get('.glass'))
@@ -1442,9 +1634,9 @@ function show(i,r=0){
    tween(el,[{transform:t(),opacity:getComputedStyle(el).opacity},{transform:t(info?-9:14,info?.99:.86),opacity:0}],info?170:210,0,'ease-in')
   })
   retire(old,[{opacity:1},{opacity:0}],212,'ease-in')
-  slide(get('.info'),9,92,355,.985)
+  slide(get('.info'),9,150,355,.985)
   if(i===10)main.querySelectorAll('.actions>div').forEach((node,index)=>{
-   tween(node,[{transform:t(12,.62,(index?-1:1)*app.clientWidth*.22),opacity:0},{transform:t(),opacity:1}],500,104,settle)
+   tween(node,[{transform:t(12,.62,(index?-1:1)*app.clientWidth*.22),opacity:0},{transform:t(),opacity:1}],500,185,settle)
   })
  }else if((prev===9||prev===10)&&i===3){
   const old=ghost(source)
@@ -1464,11 +1656,12 @@ function show(i,r=0){
  if(i===1)tween(get('.notice'),[{transform:'translateY(-165%) scale(.92)',opacity:0},{transform:'translateY(0%) scale(1)',opacity:1}],630,180,'cubic-bezier(.18,.83,.22,1.075)')
  if(i===9||i===6){
   const ring=get('.end')
-  const fromRight=(prev===5||prev===10)
-  const x=fromRight?Math.min(360,app.clientWidth*.8)*.35:0
-  tween(ring,[{transform:t(fromRight?-26:-5,.92,x),backgroundColor:'#31c959',opacity:.35},{transform:t(),backgroundColor:'#ff3b30',opacity:1}],460,fromRight?95:0,settle)
-  tween(ring.firstChild,[{transform:'rotate(0deg)'},{transform:'rotate(135deg)'}],465,fromRight?95:0,settle)
-  main.querySelectorAll('.calltools>div').forEach((el,k)=>slide(el,18,96+Math.floor(k/3)*36+Math.abs(k%3-1)*17,446,.79))
+  const pos=ring.getBoundingClientRect()
+  const x=origin?origin.x+origin.width/2-pos.x-pos.width/2:0
+  const dy=origin?origin.y+origin.height/2-pos.y-pos.height/2:0
+  tween(ring,[{transform:t(dy,origin?origin.width/pos.width:.92,x),backgroundColor:origin?'#31c959':'#ff3b30',opacity:origin?1:0},{transform:t(),backgroundColor:'#ff3b30',opacity:1}],420,0,settle)
+  tween(ring.firstChild,[{transform:'rotate(0deg)'},{transform:'rotate(135deg)'}],430,0,settle)
+  main.querySelectorAll('.calltools>div').forEach((el,k)=>{if(k===4)slide(el.querySelector('.label'),6,195,240);else slide(el,14,68+Math.floor(k/3)*36+Math.abs(k%3-1)*17,420,.84)})
  }
 }
 function start(i){ enterScreen(); enterTake(i) }
